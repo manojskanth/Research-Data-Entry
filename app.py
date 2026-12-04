@@ -16,7 +16,6 @@ from docx.oxml.ns import qn
 
 # --- 1. CORE SYSTEM CONFIGURATION ---
 MASTER_SHEET_ID = st.secrets["MASTER_SHEET_ID"]
-ALMANAC_FILE_ID = "1ByouwZVNzQRtQsFLZLR9wppXKwakbczR"
 
 RESEARCH_EVENTS_FOLDER_ID = "1UZxcyKw3RgmjyNV7eyIgwhzOkovB5fhF"
 CAMPUS_ACTIVITIES_FOLDER_ID = "1EvUOvAqGD_aLCcCiuD3rHU0ra-ZZiKnS"
@@ -42,6 +41,36 @@ ACADEMIC_YEARS = ["2024-25", "2025-26", "2026-27", "2027-28", "2028-29", "2029-3
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 DEPT_SORT_ORDER = {dept: index for index, dept in enumerate(DEPARTMENTS)}
+
+# Dedicated Formal / Muted Academic Color Palettes
+DEPT_COLORS = {
+    "English & Languages": {"bg": "#F3E8FF", "text": "#581C87", "border": "#7E22CE"},
+    "Social Sciences & Humanities": {"bg": "#FEF3C7", "text": "#78350F", "border": "#B45309"},
+    "Sciences": {"bg": "#DCFCE7", "text": "#14532D", "border": "#15803D"},
+    "Management": {"bg": "#DBEAFE", "text": "#1E3A8A", "border": "#1D4ED8"},
+    "Commerce": {"bg": "#E0F2FE", "text": "#0C4A6E", "border": "#0369A1"},
+    "IQAC": {"bg": "#FCE7F3", "text": "#831843", "border": "#BE185D"},
+    "Research & Innovation": {"bg": "#E0E7FF", "text": "#312E81", "border": "#4338CA"},
+    "Physical Education": {"bg": "#FFEDD5", "text": "#7C2D12", "border": "#C2410C"}
+}
+
+CATEGORY_COLORS = {
+    "📖 FULL BOOK": "#78350F",          # Deep Bronze
+    "Full Book": "#78350F",
+    "Scopus": "#9A3412",                 # Muted Terracotta
+    "Web of Science": "#1E3A8A",         # Classic Navy
+    "SCIE": "#14532D",                   # Forest Green
+    "ABDC": "#4C1D95",                   # Royal Plum
+    "UGC Care Listed": "#881337",        # Deep Burgundy
+    "PubMed": "#115E59",                 # Slate Teal
+    "DOAJ": "#3730A3",                   # Deep Indigo
+    "Embase": "#0F766E",                 # Muted Teal
+    "Peer Reviewed": "#334155",          # Formal Slate
+    "Book Chapter": "#5B21B6",           # Muted Violet
+    "Paper Presentation": "#1D4ED8",     # Academic Blue
+    "FDP": "#047857",                    # Emerald Slate
+    "Workshop": "#B45309"                # Ochre
+}
 
 DEPARTMENT_FOLDERS = {
     "Commerce": "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-",
@@ -121,7 +150,107 @@ FACULTY_DIRECTORY = {
     "socialsciences@stmaryscollege.in": {"name": "Department of Social Sciences & Humanities", "secret_key": "socialsciences_pass"}
 }
 
-# --- 2. GOOGLE SERVICE INTEGRATION HANDSHAKE ---
+# --- 2. GLOBAL FORMAL THEME & CSS STYLING ---
+def inject_formal_css():
+    st.markdown("""
+    <style>
+        /* Main Application Canvas */
+        .stApp {
+            background-color: #F4F6F9;
+            color: #1E293B;
+        }
+        
+        /* Formal Navigation Tabs Styling */
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 8px;
+            background-color: #E2E8F0;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+        }
+        .stTabs [data-baseweb="tab"] {
+            height: 44px;
+            background-color: #F8FAFC;
+            border-radius: 7px;
+            color: #334155;
+            font-weight: 600;
+            padding: 0 18px;
+            border: 1px solid #CBD5E1;
+            transition: all 0.2s ease;
+        }
+        .stTabs [data-baseweb="tab"]:hover {
+            background-color: #EFF6FF;
+            color: #1E3A8A;
+            border-color: #93C5FD;
+        }
+        .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2B4C7E 100%) !important;
+            color: #FFFFFF !important;
+            border-color: #1E3A8A !important;
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.2);
+        }
+
+        /* Metric Cards */
+        [data-testid="stMetric"] {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-left: 5px solid #1E3A8A;
+            padding: 15px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        [data-testid="stMetricLabel"] {
+            color: #475569 !important;
+            font-weight: 600 !important;
+        }
+        [data-testid="stMetricValue"] {
+            color: #0F172A !important;
+        }
+
+        /* Form & Input Containers */
+        [data-testid="stForm"] {
+            background-color: #FFFFFF;
+            padding: 24px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Primary Buttons */
+        .stButton > button[kind="primary"], [data-testid="stFormSubmitButton"] > button {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            box-shadow: 0 2px 5px rgba(30, 58, 138, 0.2);
+        }
+        .stButton > button[kind="primary"]:hover, [data-testid="stFormSubmitButton"] > button:hover {
+            background: linear-gradient(135deg, #172554 0%, #1E40AF 100%);
+        }
+
+        /* Headers */
+        h1, h2, h3 {
+            color: #0F172A;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+def render_footer():
+    st.markdown("---")
+    st.markdown("""
+    <div style='text-align: center; padding: 12px 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;'>
+        <div style='color: #3F6212; font-weight: 600; font-size: 14px; margin-bottom: 4px;'>
+            Developed by Research Committee @ St. Mary's College
+        </div>
+        <div style='color: #475569; font-size: 13px;'>
+            For technical support reach out to <a href='mailto:research@stmaryscollege.in' style='color: #1E3A8A; font-weight: 600; text-decoration: none;'>research@stmaryscollege.in</a>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# --- 3. GOOGLE SERVICE INTEGRATION HANDSHAKE ---
 def get_google_credentials():
     try:
         if "gcp_service_account" in st.secrets:
@@ -205,275 +334,6 @@ def upload_file_to_drive(file_bytes, file_name, mime_type, parent_ids, creds):
         st.warning("Drive Sync Notification: Written cleanly to spreadsheet layout.")
         return "Pending Folder Permissions Link"
 
-def fetch_drive_folder_items(folder_id, creds):
-    try:
-        drive_service = build('drive', 'v3', credentials=creds)
-        query = f"'{folder_id}' in parents and trashed = false"
-        results = drive_service.files().list(
-            q=query, 
-            fields="files(id, name, mimeType, webViewLink, webContentLink, createdTime, description)",
-            supportsAllDrives=True, 
-            includeItemsFromAllDrives=True,
-            pageSize=100
-        ).execute()
-        
-        all_items = results.get('files', [])
-        file_list = []
-        
-        for item in all_items:
-            if item.get('mimeType') == 'application/vnd.google-apps.folder':
-                sub_res = drive_service.files().list(
-                    q=f"'{item.get('id')}' in parents and trashed = false and mimeType != 'application/vnd.google-apps.folder'",
-                    fields="files(id, name, mimeType, webViewLink, webContentLink, createdTime, description)",
-                    supportsAllDrives=True,
-                    includeItemsFromAllDrives=True
-                ).execute()
-                file_list.extend(sub_res.get('files', []))
-            else:
-                file_list.append(item)
-                
-        return file_list
-    except Exception:
-        return []
-
-def download_drive_file_bytes(file_id, creds, mime_type=""):
-    try:
-        drive_service = build('drive', 'v3', credentials=creds)
-        if mime_type == 'application/vnd.google-apps.document':
-            request = drive_service.files().export_media(fileId=file_id, mimeType='application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-        else:
-            request = drive_service.files().get_media(fileId=file_id, supportsAllDrives=True)
-            
-        fh = io.BytesIO()
-        downloader = MediaIoBaseDownload(fh, request)
-        done = False
-        while not done:
-            status, done = downloader.next_chunk()
-        return fh.getvalue()
-    except Exception:
-        return None
-
-# --- 3. ALMANAC MASTER CALENDAR ENGINE ---
-MASTER_ALMANAC_DATA = [
-    ("19/08/2026", "19/08/2026", "\"Biopreuners challenge\" - Transforming ideas to enterprise", "Department of Sciences", "Sciences"),
-    ("20/08/2026", "20/08/2026", "Staff Colloquium", "Commerce", "Commerce"),
-    ("20/08/2026", "20/08/2026", "ISR activity", "Department of Sciences", "Sciences"),
-    ("21/08/2026", "21/08/2026", "Field Visit in Mass Communication", "Department of Social Sciences & Humanities", "Social Sciences & Humanities"),
-    ("21/08/2026", "22/08/2026", "Ist Internal Assessment (V Semester)", "All Units / Campus Wide", "All Units / Campus Wide"),
-    ("21/08/2026", "21/08/2026", "Finalizing SQC team", "IQAC", "IQAC"),
-    ("21/08/2026", "21/08/2026", "Workshop - Session on using AI for fundraising & Investor pitch preparation (II Year Alumni Interaction)", "Department of Business Management", "Management"),
-    ("22/08/2026", "22/08/2026", "Community service", "Student Activity Clubs / NSS", "Student Activity Clubs"),
-    ("24/08/2026", "25/08/2026", "Ist Internal Assessment (I Semester)", "All Units / Campus Wide", "All Units / Campus Wide"),
-    ("25/08/2026", "25/08/2026", "Guest lecture on topic 'Biotechnology for Climate-Resilient Agriculture' (Sem 5 and Sem 3)", "Department of Sciences", "Sciences"),
-    ("28/08/2026", "28/08/2026", "National Sports Day (Dhyanchand Birthday on 29th August 2026)", "Department of Physical Education & Sports", "Physical Education"),
-    ("28/08/2026", "28/08/2026", "Samskrutha Mahotsavam", "Department of English & Languages", "English & Languages"),
-    ("28/08/2026", "28/08/2026", "Department Colloquium", "Commerce", "Commerce"),
-    ("29/08/2026", "29/08/2026", "Industrial visit", "Department of Sciences", "Sciences"),
-    ("31/08/2026", "31/08/2026", "NIRD visit & IIMC (Self Driven Activity - III Year)", "Department of Business Management", "Management"),
-    ("31/08/2026", "31/08/2026", "Seminar on Cyber crime and Digital Personal Data Protection (DPDP) Act", "Department of Sciences", "Sciences"),
-    ("31/08/2026", "31/08/2026", "Guest lecture on climate resilient agriculture", "Department of Sciences", "Sciences"),
-    ("10/10/2026", "10/10/2026", "Faculty Research Colloquium on Postcolonial Ecocriticism", "Research & Innovation", "Research & Innovation"),
-    ("15/10/2026", "16/10/2026", "Mid-Semester Academic Review & IQAC Audit", "IQAC", "IQAC"),
-    ("20/10/2026", "22/10/2026", "Inter-Departmental Cultural Fest 'St. Mary's Spectra 2026'", "Student Activity Clubs / NSS", "Student Activity Clubs")
-]
-
-def parse_single_date(s):
-    if not s: return None
-    s_clean = str(s).strip()
-    m = re.search(r'([0-9]{1,2})[\/\-\.]([0-9]{1,2})[\/\-\.]([0-9]{2,4})', s_clean)
-    if m:
-        try:
-            d, mth, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-            if y < 100: y += 2000
-            return datetime.date(y, mth, d)
-        except: pass
-    return None
-
-def fetch_almanac_events(file_id, creds):
-    today = datetime.date.today()
-    events_list = []
-
-    for start_str, end_str, title, desc, dept in MASTER_ALMANAC_DATA:
-        start_date = parse_single_date(start_str)
-        end_date = parse_single_date(end_str) if end_str else start_date
-
-        if not start_date:
-            continue
-
-        days_diff = (start_date - today).days
-        is_today = (start_date <= today <= end_date) if end_date else (start_date == today)
-        is_upcoming_2weeks = (0 <= days_diff <= 14)
-
-        date_disp = f"{start_str} to {end_str}" if start_str != end_str else start_str
-
-        events_list.append({
-            "title": title,
-            "date_display": date_disp,
-            "start_date": start_date,
-            "end_date": end_date,
-            "dept": dept,
-            "description": desc,
-            "is_today": is_today,
-            "is_upcoming_2weeks": is_upcoming_2weeks,
-            "days_away": days_diff
-        })
-
-    events_list.sort(key=lambda x: x['start_date'])
-    return events_list
-
-# --- 4. ROBUST WORD DOCUMENT PARSER ---
-def extract_announcements_from_docx(file_bytes, file_name=""):
-    entries = []
-    try:
-        doc = Document(io.BytesIO(file_bytes))
-        current_dept = "All Units / Campus Wide"
-        
-        for d in DEPARTMENTS + COMMITTEES_CELLS_CLUBS:
-            if d.lower() in file_name.lower():
-                current_dept = d
-                break
-                
-        current_category = "CALL FOR PAPERS / JOURNAL"
-
-        def get_cell_content(cell):
-            raw_t = cell.text.strip()
-            urls = re.findall(r'https?://[^\s<>"]+|www\.[^\s<>"]+', raw_t)
-            try:
-                for rel in cell._tc.xpath('.//w:hyperlink'):
-                    r_id = rel.get(qn('r:id'))
-                    if r_id and r_id in cell.part.rels:
-                        target = cell.part.rels[r_id].target_ref
-                        if target and target.startswith("http"):
-                            urls.append(target)
-            except Exception:
-                pass
-            clean_t = re.sub(r'https?://[^\s<>"]+|www\.[^\s<>"]+', '', raw_t).strip(' \t\n\r|•-:')
-            return clean_t, list(set(urls))
-
-        for table in doc.tables:
-            if not table.rows or len(table.rows) < 2:
-                continue
-
-            for row_idx, row in enumerate(table.rows):
-                if row_idx == 0:
-                    continue
-
-                row_cells_data = []
-                row_urls = []
-                for cell in row.cells:
-                    c_txt, c_urls = get_cell_content(cell)
-                    if c_txt and c_txt.lower() not in ["data point not found", "n/a", "na", "-", "|", "nil", "none"]:
-                        if not row_cells_data or c_txt != row_cells_data[-1]:
-                            row_cells_data.append(c_txt)
-                    row_urls.extend(c_urls)
-
-                row_urls = list(set(row_urls))
-                joined = " ".join(row_cells_data).lower()
-
-                if sum(1 for hw in ["journal name", "journal title", "frequency", "guidelines", "formatting brief", "s.no", "serial", "submission link", "fee", "apc"] if hw in joined) >= 2:
-                    continue
-
-                if not row_cells_data and not row_urls:
-                    continue
-
-                journal_title = ""
-                frequency_val = ""
-                guidelines_val = ""
-                apc_val = ""
-                deadline_val = ""
-                extra_notes = []
-
-                for item in row_cells_data:
-                    item_low = item.lower()
-                    if item_low in ["formatting brief", "frequency", "guidelines", "submission link", "status", "fee", "apc"]:
-                        continue
-
-                    if any(k in item_low for k in ["apc", "free", "no apc", "$", "rs.", "inr", "usd", "nil"]):
-                        apc_val = item
-                    elif any(k in item_low for k in ["continuous", "bi-annual", "biannual", "annual", "quarterly", "monthly", "year-round", "open year-round", "triannual", "half-yearly"]):
-                        frequency_val = item
-                    elif any(k in item_low for k in ["word", "spacing", "tnr", "font", "apa", "ieee", "mla", "pages", "template", "manuscript", "anonymous"]) and len(item) > 8:
-                        guidelines_val = item
-                    elif any(k in item_low for k in ["deadline", "due date", "last date", "submission date", "submit by", "register by"]):
-                        deadline_val = item
-                    else:
-                        if not journal_title and len(item) > 2 and not item.isdigit():
-                            journal_title = item
-                        else:
-                            extra_notes.append(item)
-
-                if not journal_title:
-                    if row_urls:
-                        clean_dom = re.sub(r'^https?:\/\/(www\.)?', '', row_urls[0]).split('/')[0]
-                        journal_title = f"Journal Publication Portal ({clean_dom})"
-                    else:
-                        continue
-
-                reg_links = [u if u.startswith("http") else f"https://{u}" for u in row_urls if any(k in u.lower() for k in ["guide", "author", "submit", "submission", "register", "form", "apply", "ticket", "forms.gle", "inauthors", "publish"])]
-                gen_links = [u if u.startswith("http") else f"https://{u}" for u in row_urls if (u if u.startswith("http") else f"https://{u}") not in reg_links]
-
-                entry_dept = current_dept
-                for d in DEPARTMENTS + COMMITTEES_CELLS_CLUBS:
-                    if d.lower() in (journal_title + " " + " ".join(extra_notes)).lower():
-                        entry_dept = d
-                        break
-
-                entries.append({
-                    "title": journal_title,
-                    "frequency": frequency_val,
-                    "guidelines": guidelines_val,
-                    "apc": apc_val,
-                    "deadline": deadline_val,
-                    "notes": extra_notes,
-                    "dept": entry_dept,
-                    "category": current_category,
-                    "reg_links": list(set(reg_links)),
-                    "gen_links": list(set(gen_links))
-                })
-
-        for p in doc.paragraphs:
-            txt = p.text.strip()
-            if not txt or len(txt) < 40:
-                continue
-            if any(k in txt.lower() for k in ["updated on", "compiled by", "disclaimer", "table of contents", "formatting brief"]):
-                continue
-
-            urls = re.findall(r'https?://[^\s<>"]+|www\.[^\s<>"]+', txt)
-            cleaned_p = re.sub(r'https?://[^\s<>"]+|www\.[^\s<>"]+', '', txt).strip()
-            
-            if cleaned_p and len(cleaned_p) >= 40:
-                p_title = cleaned_p[:70] + "..." if len(cleaned_p) > 70 else cleaned_p
-                entry_dept = current_dept
-                for d in DEPARTMENTS + COMMITTEES_CELLS_CLUBS:
-                    if d.lower() in txt.lower():
-                        entry_dept = d
-                        break
-
-                entries.append({
-                    "title": p_title,
-                    "frequency": "",
-                    "guidelines": "",
-                    "apc": "",
-                    "deadline": "",
-                    "notes": [cleaned_p],
-                    "dept": entry_dept,
-                    "category": current_category,
-                    "reg_links": [u if u.startswith("http") else f"https://{u}" for u in urls if any(k in u.lower() for k in ["register", "submit", "guide"])],
-                    "gen_links": [u if u.startswith("http") else f"https://{u}" for u in urls if not any(k in u.lower() for k in ["register", "submit", "guide"])]
-                })
-
-    except Exception:
-        pass
-    return entries
-
-def delete_drive_file(file_id, creds):
-    try:
-        drive_service = build('drive', 'v3', credentials=creds)
-        drive_service.files().delete(fileId=file_id, supportsAllDrives=True).execute()
-        return True
-    except Exception:
-        return False
-
 def append_and_sort_sheet_by_department(sheet_name, new_row, dept_column_index, creds):
     try:
         sheets_service = build('sheets', 'v4', credentials=creds)
@@ -541,7 +401,7 @@ def fetch_sheet_records(sheet_name, creds):
     except Exception:
         return pd.DataFrame()
 
-# --- 5. THE WORD DOCUMENT NARRATIVE COMPILER ENGINE ---
+# --- 4. THE WORD DOCUMENT NARRATIVE COMPILER ENGINE ---
 def build_monthly_word_document(name_focus, active_month, active_year, creds):
     doc = Document()
     doc.styles['Normal'].font.name = 'Times New Roman'
@@ -627,8 +487,6 @@ def build_monthly_word_document(name_focus, active_month, active_year, creds):
                     padded = pad_row(row, required_length=15)
                     
                     if sec["sheet"] == "Research_Database":
-                        # Updated indices based on exact requested column layout:
-                        # 0: Faculty Name, 1: Department, 2: Category/Research Type, 3: Journal Type, 4: Title, etc.
                         row_faculty, row_dept, row_cat, row_month = padded[0], padded[1], padded[2], padded[13]
                     elif sec["sheet"] == "Faculty_Achievements":
                         row_faculty, row_dept, row_cat, row_month = padded[1], padded[2], padded[4], padded[2]
@@ -677,106 +535,47 @@ def build_monthly_word_document(name_focus, active_month, active_year, creds):
     return doc_stream.getvalue()
 
 def styled_block(format_text, example_text):
-    html_string = f"""<div style="background-color: #FFFFFF; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #EAECEF; margin-bottom: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><div style="display: flex; align-items: flex-start; margin-bottom: 14px;"><div style="background-color: #E8EAF6; color: #1A237E; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 70px; text-align: center; border-left: 3px solid #1A237E;">Format</div><div style="color: #2C3E50; font-size: 14px; line-height: 1.5; font-weight: 500;">{format_text}</div></div><div style="height: 1px; background-color: #F1F3F5; margin: 12px 0;"></div><div style="display: flex; align-items: flex-start;"><div style="background-color: #E8F5E9; color: #1B5E20; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 70px; text-align: center; border-left: 3px solid #2E7D32;">Example</div><div style="color: #455A64; font-size: 14px; line-height: 1.5; font-style: italic; font-weight: 500;">{example_text}</div></div></div>"""
+    html_string = f"""<div style="background-color: #FFFFFF; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #CBD5E1; margin-bottom: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><div style="display: flex; align-items: flex-start; margin-bottom: 14px;"><div style="background-color: #E0E7FF; color: #1E3A8A; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 70px; text-align: center; border-left: 3px solid #1E3A8A;">Format</div><div style="color: #1E293B; font-size: 14px; line-height: 1.5; font-weight: 500;">{format_text}</div></div><div style="height: 1px; background-color: #E2E8F0; margin: 12px 0;"></div><div style="display: flex; align-items: flex-start;"><div style="background-color: #DCFCE7; color: #14532D; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 70px; text-align: center; border-left: 3px solid #15803D;">Example</div><div style="color: #334155; font-size: 14px; line-height: 1.5; font-style: italic; font-weight: 500;">{example_text}</div></div></div>"""
     st.markdown(html_string, unsafe_allow_html=True)
 
-# --- 6. WEBSITE FRONT-PAGE & ANNOUNCEMENT CARDS ---
+# --- 5. WEBSITE FRONT-PAGE & ACHIEVER CARDS ---
 def render_scrolling_ticker(announcements):
-    ticker_text = " &nbsp;&nbsp;&nbsp; 🌟 &nbsp;&nbsp;&nbsp; ".join(announcements)
-    ticker_html = f"""<div style="background: linear-gradient(90deg, #1A237E 0%, #283593 100%); color: #FFFFFF; padding: 10px 15px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-weight: 500;"><marquee behavior="scroll" direction="left" scrollamount="6">📢 <b>LATEST RESEARCH HIGHLIGHTS & INDEXED PUBLICATIONS:</b> &nbsp;&nbsp;&nbsp; {ticker_text}</marquee></div>"""
+    ticker_text = " &nbsp;&nbsp;&nbsp; ✦ &nbsp;&nbsp;&nbsp; ".join(announcements)
+    ticker_html = f"""<div style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 50%, #0F172A 100%); color: #F8FAFC; padding: 11px 16px; border-radius: 8px; margin-bottom: 24px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12); border: 1px solid #334155; font-weight: 500;"><marquee behavior="scroll" direction="left" scrollamount="6">📢 <b>LATEST RESEARCH HIGHLIGHTS & INDEXED PUBLICATIONS:</b> &nbsp;&nbsp;&nbsp; {ticker_text}</marquee></div>"""
     st.markdown(ticker_html, unsafe_allow_html=True)
 
 def render_publication_achiever_card(author, dept, title, journal, indexing, link_url):
-    badge_colors = {
-        "📖 FULL BOOK": "#B8860B",
-        "Scopus": "#E65100",
-        "Web of Science": "#0D47A1",
-        "SCIE": "#1B5E20",
-        "ABDC": "#4A148C",
-        "UGC Care Listed": "#B71C1C",
-        "PubMed": "#006064",
-        "Peer Reviewed": "#374151"
-    }
-    badge_bg = badge_colors.get(indexing, "#1A237E")
+    badge_bg = CATEGORY_COLORS.get(indexing, "#1E3A8A")
+    dept_theme = DEPT_COLORS.get(dept, {"bg": "#F1F5F9", "text": "#334155", "border": "#94A3B8"})
+    
     is_book = indexing == "📖 FULL BOOK"
-    border_style = "2px solid #D4AF37" if is_book else "1px solid #E2E8F0"
+    border_style = f"2px solid {dept_theme['border']}" if is_book else f"1px solid #CBD5E1; border-top: 4px solid {dept_theme['border']}"
     
-    link_html = f"<a href='{link_url}' target='_blank' style='color:#1A237E; font-weight:600; text-decoration:none;'>🔗 View Document / Link</a>" if link_url and link_url not in ["Pending Folder Permissions Link", "NA", ""] else ""
+    link_html = f"<a href='{link_url}' target='_blank' style='color:#1E3A8A; font-weight:600; text-decoration:none;'>🔗 View Verification Document</a>" if link_url and link_url not in ["Pending Folder Permissions Link", "NA", ""] else "<span style='color:#94A3B8;'>Document Archived</span>"
 
-    card_html = f"""<div style="background-color: #FFFFFF; border-radius: 10px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border: {border_style}; margin-bottom: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;"><div><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><span style="background-color:{badge_bg}; color:white; font-size:11px; font-weight:700; padding:4px 8px; border-radius:4px; text-transform:uppercase;">{indexing}</span><span style="color:#64748B; font-size:12px; font-weight:500;">{dept}</span></div><h4 style="margin: 0 0 8px 0; color: #1E293B; font-size: 15px; line-height: 1.4;">{title}</h4><p style="margin: 0 0 6px 0; color: #334155; font-size: 13px; font-weight: 600;">✍️ {author}</p><p style="margin: 0 0 10px 0; color: #64748B; font-size: 12px; font-style: italic;">📖 {journal}</p></div><div style="padding-top:8px; border-top:1px solid #F1F5F9; font-size:12px;">{link_html}</div></div>"""
+    card_html = f"""
+    <div style="background-color: #FFFFFF; border-radius: 10px; padding: 18px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); border: {border_style}; margin-bottom: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px; margin-bottom:12px; flex-wrap: wrap;">
+                <span style="background-color:{badge_bg}; color:#FFFFFF; font-size:11px; font-weight:700; padding:4px 9px; border-radius:4px; text-transform:uppercase; letter-spacing: 0.4px;">{html.escape(str(indexing))}</span>
+                <span style="background-color:{dept_theme['bg']}; color:{dept_theme['text']}; border: 1px solid {dept_theme['border']}; font-size:11px; font-weight:600; padding:3px 8px; border-radius:4px;">{html.escape(str(dept))}</span>
+            </div>
+            <h4 style="margin: 0 0 10px 0; color: #0F172A; font-size: 15px; line-height: 1.45; font-weight: 700;">{html.escape(str(title))}</h4>
+            <p style="margin: 0 0 6px 0; color: #334155; font-size: 13px; font-weight: 600;">✍️ {html.escape(str(author))}</p>
+            <p style="margin: 0 0 10px 0; color: #64748B; font-size: 12px; font-style: italic;">📖 {html.escape(str(journal))}</p>
+        </div>
+        <div style="padding-top:10px; border-top:1px solid #F1F5F9; font-size:12px;">{link_html}</div>
+    </div>
+    """
     st.markdown(card_html, unsafe_allow_html=True)
 
-def render_bulletin_card(file_obj, category_label, bg_color="#1A237E"):
-    file_name = html.escape(file_obj.get("name", "Announcement Flyer"))
-    view_link = html.escape(file_obj.get("webViewLink", "#"))
-    mime = file_obj.get("mimeType", "")
-    icon = "🖼️" if "image" in mime else ("📝" if "document" in mime or file_name.endswith(".docx") else "📄")
-
-    dl_match = re.search(r'(?:due|deadline|date|registration)[\s\_\-]*([0-9]{1,2}[A-Za-z]+|[0-9]{1,2}[\-\.][0-9]{1,2}[\-\.][0-9]{2,4})', file_name, re.IGNORECASE)
-    deadline_badge = f"""<div style="background-color: #FEF2F2; color: #DC2626; border: 1px solid #FCA5A5; font-weight: 700; font-size: 11px; padding: 4px 8px; border-radius: 4px; margin-top: 6px; display: inline-block;">⏰ Deadline: {html.escape(dl_match.group(1))}</div>""" if dl_match else ""
-
-    card_html = f"""<div style="background-color: #FFFFFF; border-radius: 10px; padding: 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #E2E8F0; margin-bottom: 15px;"><div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;"><span style="background-color: {bg_color}; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px;">{category_label}</span><span style="font-size: 16px;">{icon}</span></div><h4 style="margin: 0 0 4px 0; color: #1E293B; font-size: 14px; line-height: 1.4; word-break: break-word;">{file_name}</h4>{deadline_badge}<div style="margin-top: 10px; font-size: 12px;"><a href="{view_link}" target="_blank" style="background-color: #EEF2FF; color: #1A237E; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block;">🔍 Open Document / Flyer</a></div></div>"""
-    st.markdown(card_html, unsafe_allow_html=True)
-
-def render_parsed_doc_entry(entry):
-    category_label = html.escape(str(entry.get('category', 'CALL FOR PAPERS / JOURNAL')))
-    title_text = html.escape(str(entry.get('title', 'Research Announcement')))
-    dept_text = html.escape(str(entry.get('dept', 'Campus Wide')))
-    
-    badges_list = []
-    if entry.get('frequency'):
-        badges_list.append(f"<span style='background-color: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; font-weight: 600; font-size: 15px; padding: 6px 12px; border-radius: 6px; margin-right: 8px; margin-bottom: 8px; display: inline-block;'>🔄 <b>Cycle:</b> {html.escape(str(entry['frequency']))}</span>")
-    if entry.get('apc'):
-        badges_list.append(f"<span style='background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; font-weight: 600; font-size: 15px; padding: 6px 12px; border-radius: 6px; margin-right: 8px; margin-bottom: 8px; display: inline-block;'>💰 <b>APC:</b> {html.escape(str(entry['apc']))}</span>")
-    if entry.get('guidelines'):
-        badges_list.append(f"<span style='background-color: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; font-weight: 600; font-size: 15px; padding: 6px 12px; border-radius: 6px; margin-right: 8px; margin-bottom: 8px; display: inline-block;'>📝 <b>Length / Format:</b> {html.escape(str(entry['guidelines']))}</span>")
-    if entry.get('deadline'):
-        badges_list.append(f"<span style='background-color: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; font-weight: 700; font-size: 15px; padding: 6px 12px; border-radius: 6px; margin-right: 8px; margin-bottom: 8px; display: inline-block;'>⏰ <b>Deadline:</b> {html.escape(str(entry['deadline']))}</span>")
-
-    rendered_badges = f"<div style='margin-bottom: 12px;'>{''.join(badges_list)}</div>" if badges_list else ""
-
-    action_buttons = []
-    if entry.get("reg_links"):
-        for url in entry.get("reg_links"):
-            action_buttons.append(f"<a href='{html.escape(url)}' target='_blank' style='background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%); color: #FFFFFF; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; margin-right: 10px; margin-top: 10px; display: inline-block;'>🎟️ Author Guidelines / Submit</a>")
-
-    if entry.get("gen_links"):
-        for url in entry.get("gen_links"):
-            action_buttons.append(f"<a href='{html.escape(url)}' target='_blank' style='background: linear-gradient(135deg, #1A237E 0%, #283593 100%); color: #FFFFFF; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; margin-right: 10px; margin-top: 10px; display: inline-block;'>🌐 Official Journal Portal</a>")
-
-    rendered_buttons = f"<div style='margin-top: 12px;'>{''.join(action_buttons)}</div>" if action_buttons else ""
-    
-    notes_html = ""
-    if entry.get("notes"):
-        valid_notes = [html.escape(str(n)) for n in entry["notes"] if str(n) != entry.get("title") and len(str(n)) > 5 and str(n) not in [entry.get('frequency'), entry.get('guidelines'), entry.get('apc')]]
-        if valid_notes:
-            notes_html = f"<div style='color: #475569; font-size: 18px; line-height: 1.6; margin-top: 10px;'>{'<br>'.join(['• ' + vn for vn in valid_notes])}</div>"
-
-    card_html = f"""<div style="background-color: #FFFFFF; border-radius: 12px; padding: 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-left: 5px solid #4338CA; border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; margin-bottom: 20px;"><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;"><span style="background-color: #4338CA; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; text-transform: uppercase;">{category_label}</span><span style="color: #64748B; font-size: 15px; font-weight: 600;">{dept_text}</span></div><h4 style="margin: 0 0 12px 0; color: #1E293B; font-size: 20px; font-weight: 700; line-height: 1.4;">{title_text}</h4>{rendered_badges}{notes_html}{rendered_buttons}</div>"""
-    st.markdown(card_html, unsafe_allow_html=True)
-
-def render_almanac_event_card(ev, is_highlighted=False):
-    title = html.escape(ev['title'])
-    date_str = html.escape(ev['date_display'])
-    dept = html.escape(ev['dept'])
-    desc = html.escape(ev['description']) if ev['description'] else ""
-
-    if is_highlighted:
-        border_style = "border-left: 6px solid #16A34A; background: #F0FDF4;"
-    else:
-        border_style = "border-left: 5px solid #0284C7; background: #FFFFFF;"
-
-    desc_html = f"<p style='margin: 6px 0 0 0; color: #475569; font-size: 18px;'>{desc}</p>" if desc and desc != dept else ""
-
-    card_html = f"""<div style="{border_style} border-radius: 10px; padding: 20px 22px; box-shadow: 0 3px 10px rgba(0,0,0,0.04); border-top: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; margin-bottom: 18px;"><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;"><span style="color: #64748B; font-size: 15px; font-weight: 600;">{dept}</span></div><h4 style="margin: 0; color: #1E293B; font-size: 20px; font-weight: 700; line-height: 1.4;">{title}</h4><div style="margin-top: 8px; font-size: 18px; color: #334155; font-weight: 500;">🗓️ <b>Date:</b> {date_str}</div>{desc_html}</div>"""
-    st.markdown(card_html, unsafe_allow_html=True)
-
-# --- 5. STREAMLIT FRAMEWORK DESK ---
+# --- 6. STREAMLIT FRAMEWORK DESK ---
 if "authenticated" not in st.session_state: st.session_state.authenticated = False
 if "logged_email" not in st.session_state: st.session_state.logged_email = ""
 if "admin_enabled" not in st.session_state: st.session_state.admin_enabled = True
 
 st.set_page_config(page_title="St. Mary's Integrated Portal", page_icon="🏫", layout="wide")
+inject_formal_css()
 
 if not st.session_state.authenticated:
     _, img_col, _ = st.columns([2, 1, 2])
@@ -786,7 +585,8 @@ if not st.session_state.authenticated:
         else:
             st.markdown("<h1 style='text-align:center;'>🏫</h1>", unsafe_allow_html=True)
         
-    st.markdown("<h2 style='text-align: center;'>St. Mary's Central Achievements Portal</h2>", unsafe_allow_html=True)
+    st.markdown("<h2 style='text-align: center; color: #1E3A8A;'>St. Mary's Central Achievements Portal</h2>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; color: #475569; font-size: 15px; margin-bottom: 20px;'>Institutional Research, Faculty Milestones & Departmental Repository</p>", unsafe_allow_html=True)
     _, col_l2, _ = st.columns([1, 1.5, 1])
     with col_l2:
         input_email = st.text_input("College Email Address").strip().lower()
@@ -798,6 +598,7 @@ if not st.session_state.authenticated:
                     st.rerun()
                 else: st.error("Invalid credentials entry.")
             else: st.error("Email address not authorized inside profile system.")
+    render_footer()
     st.stop()
 
 # --- HEADER WORKSPACE WITH LOGOUT TOOL ---
@@ -811,12 +612,14 @@ with logo_col:
     else:
         st.markdown("<h3>🏫</h3>", unsafe_allow_html=True)
 with header_col:
-    st.markdown(f"### Welcome back, **{current_faculty_name}**")
+    st.markdown(f"<h3 style='margin-bottom:0; color:#1E3A8A;'>Welcome back, <b>{current_faculty_name}</b></h3><span style='color:#475569; font-size:13px;'>St. Mary's College • Research & IQAC Integrated Portal</span>", unsafe_allow_html=True)
 with logout_col:
     if st.button("🚪 Log Out", type="secondary", use_container_width=True):
         st.session_state.authenticated = False
         st.session_state.logged_email = ""
         st.rerun()
+
+st.markdown("<div style='margin-bottom: 12px;'></div>", unsafe_allow_html=True)
 
 # --- EXTRACT DATA FROM ALL MASTER SHEETS ---
 res_df = fetch_sheet_records("Research_Database", creds)
@@ -824,13 +627,11 @@ fac_df = fetch_sheet_records("Faculty_Achievements", creds)
 stu_df = fetch_sheet_records("Student_Activities", creds)
 comm_df = fetch_sheet_records("Committees_Cells_Clubs", creds)
 
-# --- TAB NAVIGATION ---
-tab_gallery, tab_journals, tab_events, tab_explorer, tab_submit, tab_document, tab_admin = st.tabs([
+# --- TAB NAVIGATION (EXACT ORDER REQUESTED) ---
+tab_gallery, tab_submit, tab_explorer, tab_document, tab_admin = st.tabs([
     "🌐 Research Hall of Fame",
-    "📖 Journal Info",
-    "📅 Events Calendar",
+    "📝 Enter Research/Activities Data", 
     "📋 Master Database Explorer",
-    "📝 Enter Research Data", 
     "📊 Monthly Achievement Generator", 
     "🔒 Admin Control"
 ])
@@ -878,7 +679,20 @@ with tab_gallery:
     m4.metric("🏛️ Committee Activities", len(comm_df) if not comm_df.empty else 0)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("""<div style="background-color:#F8FAFC; border-left: 5px solid #1A237E; padding:18px 22px; border-radius:6px; margin-bottom:20px;"><h3 style="margin:0 0 6px 0; color:#1A237E;">🏆 Faculty Research Achievers Gallery</h3><p style="margin:0; color:#475569; font-size:14px;">Ranked in order of impact: <b>Authored Books, Scopus, Web of Science / SCIE, ABDC, and UGC-CARE</b> publications.</p></div>""", unsafe_allow_html=True)
+    
+    # Department Color Legend Strip
+    legend_badges = "".join([
+        f"<span style='background-color:{c['bg']}; color:{c['text']}; border:1px solid {c['border']}; font-size:11px; font-weight:600; padding:3px 8px; border-radius:4px; margin-right:6px; margin-bottom:6px; display:inline-block;'>{d}</span>"
+        for d, c in DEPT_COLORS.items()
+    ])
+    
+    st.markdown(f"""
+    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; border-top: 1px solid #CBD5E1; border-right: 1px solid #CBD5E1; border-bottom: 1px solid #CBD5E1; padding:18px 22px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; color:#1E3A8A;">🏆 Faculty Research Achievers Gallery</h3>
+        <p style="margin:0 0 12px 0; color:#475569; font-size:14px;">Ranked in order of impact: <b>Authored Books, Scopus, Web of Science / SCIE, ABDC, and UGC-CARE</b> publications.</p>
+        <div>{legend_badges}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
     if valid_publications:
         valid_publications.sort(key=get_impact_rank)
@@ -895,108 +709,227 @@ with tab_gallery:
             with cols[i % 3]:
                 render_publication_achiever_card(author, dept, title, journal, display_badge, link_url)
     else:
-        st.info("No research records found. Add your publications under the 'Enter Research Data' tab!")
+        st.info("No research records found. Add your publications under the 'Enter Research/Activities Data' tab!")
 
-# --- TAB 2: JOURNAL INFO ---
-with tab_journals:
-    st.subheader("📖 Research Journals & Call for Papers")
-    st.markdown("Inspected repository of indexed journals, guidelines, publication frequencies, and submission portals.")
+# --- TAB 2: DATA ENTRY WORKSPACE ---
+with tab_submit:
+    is_locked = not st.session_state.get("admin_enabled", True)
+    is_admin = st.session_state.get("logged_email") in ["research@stmaryscollege.in", "iqac@stmaryscollege.in"]
 
-    col_f1, col_f2 = st.columns([4, 1])
-    with col_f1:
-        filter_options = ["All Units / Campus Wide"] + DEPARTMENTS + COMMITTEES_CELLS_CLUBS
-        selected_unit_j = st.selectbox("🎯 Filter Journals by Department / Club:", filter_options, key="journal_filter")
-    with col_f2:
-        st.markdown("<br>", unsafe_allow_html=True)
-        if st.button("🔄 Refresh Journals", use_container_width=True, key="ref_j"):
-            st.rerun()
-
-    with st.spinner("Accessing research vault files..."):
-        research_files = fetch_drive_folder_items(RESEARCH_EVENTS_FOLDER_ID, creds)
-
-    parsed_docx_entries = []
-    for f in research_files:
-        name = f.get("name", "")
-        mime = f.get("mimeType", "")
-        if name.endswith(".docx") or "officedocument.wordprocessingml.document" in mime or mime == 'application/vnd.google-apps.document':
-            b_data = download_drive_file_bytes(f.get("id"), creds, mime)
-            if b_data:
-                extracted = extract_announcements_from_docx(b_data, name)
-                parsed_docx_entries.extend(extracted)
-
-    if parsed_docx_entries:
-        matching_journals = [
-            e for e in parsed_docx_entries 
-            if selected_unit_j == "All Units / Campus Wide" or selected_unit_j.lower() in e["dept"].lower() or selected_unit_j.lower() in (e["title"] + " ".join(e["notes"])).lower()
-        ]
-        if matching_journals:
-            for entry in matching_journals:
-                render_parsed_doc_entry(entry)
-        else:
-            st.info(f"No journal records specifically tagged for '{selected_unit_j}'.")
+    if is_locked and not is_admin:
+        st.error("🔒 Data entry is currently disabled by the Administrator.")
     else:
-        st.info("No journal dossier documents found in the Research Events folder.")
-
-    if st.session_state.logged_email in ["research@stmaryscollege.in", "iqac@stmaryscollege.in"]:
-        with st.expander("🛠️ Manage Journal Dossier Files"):
-            u_file = st.file_uploader("Upload New Journal Dossier (.docx):", type=["docx"], key="journal_upload")
-            if st.button("Upload Journal Document"):
-                if u_file:
-                    upload_file_to_drive(u_file.read(), u_file.name, u_file.type, [RESEARCH_EVENTS_FOLDER_ID], creds)
-                    st.success("🎉 Journal document uploaded successfully!")
-                    st.rerun()
-
-# --- TAB 3: EVENTS CALENDAR ---
-with tab_events:
-    st.subheader("📅 College Events & Activities Calendar")
-
-    with st.spinner("Syncing college almanac calendar..."):
-        almanac_events = fetch_almanac_events(ALMANAC_FILE_ID, creds)
-        campus_files = fetch_drive_folder_items(CAMPUS_ACTIVITIES_FOLDER_ID, creds)
-
-    # 1. TOP BOX: Today's Events (Ongoing)
-    today_events = [ev for ev in almanac_events if ev['is_today']]
-    if today_events:
         st.markdown("""
-        <div style="background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); border: 2px solid #10B981; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15);">
-            <h3 style="margin: 0 0 12px 0; color: #065F46; font-size: 22px; display: flex; align-items: center; gap: 8px;">
-                🚨 Today's Ongoing Campus Events
-            </h3>
+        <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px;">
+            <h3 style="margin:0; color:#1E3A8A;">Add Monthly Achievement Entry</h3>
+            <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Select your reporting scope, department, month, and academic year before submitting records.</p>
         </div>
         """, unsafe_allow_html=True)
         
-        for ev in today_events:
-            render_almanac_event_card(ev, is_highlighted=True)
-    else:
-        st.markdown("""
-        <div style="background-color: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 18px; margin-bottom: 20px; text-align: center; color: #64748B; font-size: 18px;">
-            ☕ No special college events or assessments scheduled for today. Regular classes and departmental operations are active.
-        </div>
-        """, unsafe_allow_html=True)
+        scope_type = st.radio("Select Reporting Scope*", ["Department", "Committee / Cell / Club"], horizontal=True)
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            if scope_type == "Department":
+                form_focus = st.selectbox("Department Focus*", ["--- Select Department ---"] + DEPARTMENTS, key="sub_f1")
+            else:
+                form_focus = st.selectbox("Committees / Cells / Clubs Focus*", ["--- Select Committee / Cell / Club ---"] + COMMITTEES_CELLS_CLUBS, key="sub_f2")
+        with col2: 
+            form_month = st.selectbox("Reporting Month*", ["--- Select Month ---"] + MONTHS, key="sub_m")
+        with col3: 
+            form_year = st.selectbox("Academic Year*", ["--- Select Academic Year ---"] + ACADEMIC_YEARS, key="sub_y")
+            
+        st.markdown("---")
+        
+        scope_selected = not form_focus.startswith("---") and not form_month.startswith("---") and not form_year.startswith("---")
+        
+        if not scope_selected:
+            st.info("👆 Please select the **Department / Committee**, **Reporting Month**, and **Academic Year** above to proceed.")
+        else:
+            # Show subtle color indicator banner for selected Department
+            if scope_type == "Department" and form_focus in DEPT_COLORS:
+                dc = DEPT_COLORS[form_focus]
+                st.markdown(f"<div style='background-color:{dc['bg']}; color:{dc['text']}; border-left:4px solid {dc['border']}; padding:8px 14px; border-radius:5px; font-weight:600; font-size:13px; margin-bottom:15px;'>Active Department Scope: {form_focus} ({form_month} {form_year})</div>", unsafe_allow_html=True)
 
-    st.markdown("<hr style='margin: 25px 0;'>", unsafe_allow_html=True)
+            if scope_type == "Department":
+                classification = st.selectbox("Select Classification", [
+                    "--- Select Category ---", 
+                    "🔬 Research Database", 
+                    "🏆 Faculty Profiles & Milestones", 
+                    "👥 Departmental & Student Contributions"
+                ], key="sub_cls")
 
-    # 2. Upcoming Activities (Next 2 Weeks)
-    upcoming_2w_events = [ev for ev in almanac_events if ev['is_upcoming_2weeks']]
+                if classification != "--- Select Category ---":
+                    if classification == "🔬 Research Database":
+                        r_type = st.selectbox("Research Type", ["Paper Publication", "Book Chapter", "Full Book", "Paper Presentation", "FDP", "Workshop"])
+                        
+                        cat_badge_color = CATEGORY_COLORS.get(r_type, "#1E3A8A")
+                        st.markdown(f"<span style='background-color:{cat_badge_color}; color:#FFFFFF; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; display:inline-block; margin-bottom:10px;'>Category: {r_type}</span>", unsafe_allow_html=True)
+                        
+                        collab_check = st.checkbox("Collaboration involved?", key="collab_box")
+                        
+                        with st.form("research_db_form", clear_on_submit=True):
+                            title = st.text_input("Title*")
+                            org = st.text_input("Organised By/Journal Name*")
+                            
+                            if r_type in ["Paper Publication", "Book Chapter", "Full Book"]:
+                                index_type = st.selectbox("Indexing/Journal Type*", ["UGC Care Listed", "Scopus", "Web of Science", "SCIE", "ABDC", "PubMed", "Peer Reviewed", "DOAJ", "Embase"])
+                                issn = st.text_input("ISSN/ISBN Number*")
+                                url = st.text_input("URL*")
+                                date_span, scope = "NA", "NA"
+                            elif r_type in ["Paper Presentation", "FDP", "Workshop"]:
+                                date_span = st.text_input("Date Span*")
+                                scope = st.selectbox("Scope*", ["International", "National", "State", "Institutional"])
+                                index_type, issn, url = "NA", "NA", "NA"
+                            
+                            collab_names = st.text_input("Enter Collaborator Name(s) (comma-separated)*") if st.session_state.collab_box else ""
+                            upload = st.file_uploader("Upload Verification Document (Mandatory)*")
+                            
+                            if st.form_submit_button("Commit Entry"):
+                                if not st.session_state.get("admin_enabled", True) and not is_admin:
+                                    st.error("Submission rejected: Data entry is currently disabled.")
+                                elif not upload: 
+                                    st.error("Verification mandatory!")
+                                elif st.session_state.collab_box and not collab_names.strip(): 
+                                    st.error("Collaboration names mandatory!")
+                                elif not title or not org: 
+                                    st.error("Title and Organisation are mandatory!")
+                                else:
+                                    dept_base_folder = DEPARTMENT_FOLDERS.get(form_focus, "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-")
+                                    logged_in_email = st.session_state.logged_email
+                                    if logged_in_email in [
+                                        "sciences@stmaryscollege.in", "languages@stmaryscollege.in",
+                                        "businessmanagement@stmaryscollege.in", "commerce@stmaryscollege.in",
+                                        "socialsciences@stmaryscollege.in"
+                                    ]:
+                                        target_folder = get_or_create_drive_folder("Department Activities", dept_base_folder, creds)
+                                    else:
+                                        target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
+                                    
+                                    drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
+                                    
+                                    # Combine primary researcher and collaborator names when collaboration is checked
+                                    recorded_researchers = f"{current_faculty_name}, {collab_names.strip()}" if st.session_state.collab_box and collab_names.strip() else current_faculty_name
+                                    
+                                    new_row = [
+                                        recorded_researchers, 
+                                        form_focus, 
+                                        r_type, 
+                                        index_type, 
+                                        title, 
+                                        drive_link, 
+                                        date_span, 
+                                        url, 
+                                        org, 
+                                        scope, 
+                                        scope, 
+                                        org, 
+                                        issn, 
+                                        form_month
+                                    ]
+                                    append_and_sort_sheet_by_department("Research_Database", new_row, 1, creds)
+                                    st.success("🎉 Research entry written and sorted in Master Sheet successfully! Please verify your entry in Master Database Explorer.")
 
-    st.markdown(f"### 📅 Upcoming Activities (Next 2 Weeks: {len(upcoming_2w_events)} Events Scheduled)")
-    
-    if upcoming_2w_events:
-        for ev in upcoming_2w_events:
-            render_almanac_event_card(ev, is_highlighted=False)
-    else:
-        st.info("No additional Almanac activities scheduled for the next 14 days.")
+                    elif classification == "🏆 Faculty Profiles & Milestones":
+                        target_sheet = "Faculty_Achievements"
+                        subtype = st.selectbox("Select Profile Subtype", ["Certification/Course", "Presentation/Resource Person", "Doctoral Milestone", "Award/Honor"])
+                        if subtype == "Certification/Course": 
+                            styled_block("[Name], [Certification Title/Course Name], [Issuing Body], [Result/Grade/Medal if applicable].", "Mr. MSS Roy successfully completed an 8-week NPTEL certification course in 'Advanced Corporate Governance' with an Elite Silver Medal, organized by IIT Madras.")
+                        elif subtype == "Presentation/Resource Person": 
+                            styled_block("[Name], [Role: Guest Speaker/Judge/Facilitator], '[Topic/Title],' [Organizing Event Name/Department/Institution], [Date].", "Dr. Rajita Anand Singh acted as a Resource Person and delivered an invited lecture on 'Emerging Trends in Literary Criticism' for the National Colloquium organized by the Department of English, St. Mary's College on June 15, 2026.")
+                        elif subtype == "Doctoral Milestone": 
+                            styled_block("[Name], [Milestone Achieved], '[Research Topic],' [University/Institution], [Date].", "Ms. Shima A.N successfully completed her Ph.D. Viva-Voce examination for her doctoral thesis titled 'A Comprehensive Evaluation of Cloud Workloads' at Osmania University.")
+                        elif subtype == "Award/Honor": 
+                            styled_block("[Name], [Title of Award/Recognition], [Awarding Body/Organization], [Date].", "Dr. Deepthi Priya was conferred with the 'Best Faculty Researcher Award 2026' by the Institute of Scholar Recognitions on May 12, 2026.")
+                        
+                        with st.form("faculty_form", clear_on_submit=True):
+                            narrative_input = st.text_area("Achievement Narrative*")
+                            upload = st.file_uploader("Upload Verification Document (Mandatory)*")
+                            if st.form_submit_button("Submit Profile"):
+                                if not st.session_state.get("admin_enabled", True) and not is_admin:
+                                    st.error("Submission rejected: Data entry is currently disabled.")
+                                elif not upload or not narrative_input.strip(): 
+                                    st.error("Verification and narrative statement mandatory!")
+                                else:
+                                    dept_base_folder = DEPARTMENT_FOLDERS.get(form_focus, "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-")
+                                    logged_in_email = st.session_state.logged_email
+                                    if logged_in_email in [
+                                        "sciences@stmaryscollege.in", "languages@stmaryscollege.in",
+                                        "businessmanagement@stmaryscollege.in", "commerce@stmaryscollege.in",
+                                        "socialsciences@stmaryscollege.in"
+                                    ]:
+                                        target_folder = get_or_create_drive_folder("Department Activities", dept_base_folder, creds)
+                                    else:
+                                        target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
+                                    
+                                    drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
+                                    new_row = [datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), form_focus, form_month, form_year, subtype, narrative_input.strip(), current_faculty_name, drive_link]
+                                    append_and_sort_sheet_by_department(target_sheet, new_row, 1, creds)
+                                    st.success("🎉 Profile entry written and sorted in Master Sheet! Please verify your entry in Master Database Explorer.")
 
-    if campus_files:
-        st.markdown("<hr style='margin: 25px 0;'>", unsafe_allow_html=True)
-        st.markdown("### 📁 **Departmental Event Posters & Circulars**")
-        for f in campus_files:
-            render_bulletin_card(f, "Department / Club Event", bg_color="#16A34A")
+                    elif classification == "👥 Departmental & Student Contributions":
+                        target_sheet = "Student_Activities"
+                        styled_block("[Coordinator/Dept], [Type of Event/Activity], [Beneficiaries/Location], [Date].", "The Department of Sciences hosted an Inter-Collegiate Science Exhibition titled 'Eco-Innovate 2026' for undergraduate students of regional colleges on April 22, 2026.")
+                        with st.form("student_form", clear_on_submit=True):
+                            description = st.text_area("Description*")
+                            upload = st.file_uploader("Upload Verification Document (Mandatory)*")
+                            if st.form_submit_button("Submit Contribution"):
+                                if not st.session_state.get("admin_enabled", True) and not is_admin:
+                                    st.error("Submission rejected: Data entry is currently disabled.")
+                                elif not upload or not description.strip(): 
+                                    st.error("Verification and description mandatory!")
+                                else:
+                                    dept_base_folder = DEPARTMENT_FOLDERS.get(form_focus, "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-")
+                                    logged_in_email = st.session_state.logged_email
+                                    if logged_in_email in [
+                                        "sciences@stmaryscollege.in", "languages@stmaryscollege.in",
+                                        "businessmanagement@stmaryscollege.in", "commerce@stmaryscollege.in",
+                                        "socialsciences@stmaryscollege.in"
+                                    ]:
+                                        target_folder = get_or_create_drive_folder("Department Activities", dept_base_folder, creds)
+                                    else:
+                                        target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
+                                    
+                                    drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
+                                    new_row = [datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), form_focus, form_month, form_year, "Institutional Contribution", description.strip(), current_faculty_name, drive_link]
+                                    append_and_sort_sheet_by_department(target_sheet, new_row, 1, creds)
+                                    st.success("🎉 Contribution entry written and sorted in Master Sheet! Please verify your entry in Master Database Explorer.")
 
-# --- TAB 4: LIVE MASTER DATABASE EXPLORER ---
+            else:
+                target_sheet = "Committees_Cells_Clubs"
+                styled_block("[Committee Name], organized [Event Type/Activity Details] on [Date].", "The Placement Cell coordinated a campus recruitment drive with Deloitte for final year commerce students on May 18, 2026.")
+                
+                with st.form("committees_ledger_form", clear_on_submit=True):
+                    narrative_input = st.text_area("Narrative Log Description*")
+                    event_date = st.date_input("Date of Event Activity*", value=datetime.date.today())
+                    upload = st.file_uploader("Upload Verification Document (Mandatory)*")
+                    
+                    if st.form_submit_button("Commit Committee Record"):
+                        if not st.session_state.get("admin_enabled", True) and not is_admin:
+                            st.error("Submission rejected: Data entry is currently disabled.")
+                        elif not upload or not narrative_input.strip(): 
+                            st.error("Log Description and verification attachment are strictly mandatory fields!")
+                        else:
+                            target_folder = get_or_create_drive_folder(current_faculty_name, COMMITTEE_FOLDER_ID, creds)
+                            drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
+                            new_row = [
+                                form_focus, 
+                                current_faculty_name, 
+                                form_month, 
+                                form_year, 
+                                narrative_input.strip(), 
+                                str(event_date)
+                            ]
+                            append_and_sort_sheet_by_department(target_sheet, new_row, 0, creds)
+                            st.success(f"🎉 Structured Activity Log written to '{target_sheet}' sheet successfully! Please verify your entry in Master Database Explorer.")
+
+# --- TAB 3: LIVE MASTER DATABASE EXPLORER ---
 with tab_explorer:
-    st.subheader("📋 Master Google Sheet Live Explorer")
-    st.markdown("Extract and inspect records across all sheets in real time.")
+    st.markdown("""
+    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px;">
+        <h3 style="margin:0; color:#1E3A8A;">📋 Master Google Sheet Live Explorer</h3>
+        <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Verify submitted records, filter by department or researcher, and export live views across all master sheets.</p>
+    </div>
+    """, unsafe_allow_html=True)
     
     sheet_choice = st.selectbox("Select Master Sheet Tab to View:", [
         "🔬 Research_Database", 
@@ -1014,7 +947,7 @@ with tab_explorer:
     selected_df = target_tab_map[sheet_choice]
     
     if not selected_df.empty:
-        search_query = st.text_input("🔍 Search within this sheet (filter by Faculty Name, Department, or Title):", "", key="expl_srch").strip().lower()
+        search_query = st.text_input("🔍 Search within this sheet (filter by Faculty Name, Collaborator, Department, or Title):", "", key="expl_srch").strip().lower()
         
         display_df = selected_df.copy()
         
@@ -1028,7 +961,7 @@ with tab_explorer:
         if search_query:
             display_df = display_df[display_df.apply(lambda row: row.astype(str).str.lower().str.contains(search_query).any(), axis=1)]
             
-        st.dataframe(display_df, use_container_width=True, height=400, hide_index=True)
+        st.dataframe(display_df, use_container_width=True, height=420, hide_index=True)
         st.caption(f"Showing {len(display_df)} of {len(selected_df)} records")
         
         csv_data = display_df.to_csv(index=False).encode('utf-8')
@@ -1041,220 +974,49 @@ with tab_explorer:
     else:
         st.info(f"The `{sheet_choice}` tab is currently empty or contains no records in the Master Sheet.")
 
-# --- TAB 5: DATA ENTRY WORKSPACE ---
-with tab_submit:
-    is_locked = not st.session_state.get("admin_enabled", True)
-    is_admin = st.session_state.get("logged_email") in ["research@stmaryscollege.in", "iqac@stmaryscollege.in"]
-
-    if is_locked and not is_admin:
-        st.error("🔒 Data entry is currently disabled by the Administrator.")
-    else:
-        st.subheader("Add Monthly Achievement Entry")
-        
-        scope_type = st.radio("Select Reporting Scope*", ["Department", "Committee / Cell / Club"], horizontal=True)
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            if scope_type == "Department":
-                form_focus = st.selectbox("Department Focus*", DEPARTMENTS, key="sub_f1")
-            else:
-                form_focus = st.selectbox("Committees / Cells / Clubs Focus*", COMMITTEES_CELLS_CLUBS, key="sub_f2")
-        with col2: form_month = st.selectbox("Reporting Month*", MONTHS, key="sub_m")
-        with col3: form_year = st.selectbox("Academic Year*", ACADEMIC_YEARS, key="sub_y")
-            
-        st.markdown("---")
-        
-        if scope_type == "Department":
-            classification = st.selectbox("Select Classification", [
-                "--- Select Category ---", 
-                "🔬 Research Database", 
-                "🏆 Faculty Profiles & Milestones", 
-                "👥 Departmental & Student Contributions"
-            ], key="sub_cls")
-
-            if classification != "--- Select Category ---":
-                if classification == "🔬 Research Database":
-                    r_type = st.selectbox("Research Type", ["Paper Publication", "Book Chapter", "Full Book", "Paper Presentation", "FDP", "Workshop"])
-                    collab_check = st.checkbox("Collaboration involved?", key="collab_box")
-                    
-                    with st.form("research_db_form", clear_on_submit=True):
-                        title = st.text_input("Title*")
-                        org = st.text_input("Organised By/Journal Name*")
-                        
-                        if r_type in ["Paper Publication", "Book Chapter", "Full Book"]:
-                            index_type = st.selectbox("Indexing/Journal Type*", ["UGC Care Listed", "Scopus", "Web of Science", "SCIE", "ABDC", "PubMed", "Peer Reviewed", "DOAJ", "Embase"])
-                            issn = st.text_input("ISSN/ISBN Number*")
-                            url = st.text_input("URL*")
-                            date_span, scope = "NA", "NA"
-                        elif r_type in ["Paper Presentation", "FDP", "Workshop"]:
-                            date_span = st.text_input("Date Span*")
-                            scope = st.selectbox("Scope*", ["International", "National", "State", "Institutional"])
-                            index_type, issn, url = "NA", "NA", "NA"
-                        
-                        collab_names = st.text_input("Enter Collaborator Names*") if st.session_state.collab_box else ""
-                        upload = st.file_uploader("Upload Verification Document (Mandatory)*")
-                        
-                        if st.form_submit_button("Commit Entry"):
-                            if not st.session_state.get("admin_enabled", True) and not is_admin:
-                                st.error("Submission rejected: Data entry is currently disabled.")
-                            elif not upload: st.error("Verification mandatory!")
-                            elif st.session_state.collab_box and not collab_names.strip(): st.error("Collaboration names mandatory!")
-                            elif not title or not org: st.error("Title and Organisation are mandatory!")
-                            else:
-                                dept_base_folder = DEPARTMENT_FOLDERS.get(form_focus, "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-")
-                                logged_in_email = st.session_state.logged_email
-                                if logged_in_email in [
-                                    "sciences@stmaryscollege.in", "languages@stmaryscollege.in",
-                                    "businessmanagement@stmaryscollege.in", "commerce@stmaryscollege.in",
-                                    "socialsciences@stmaryscollege.in"
-                                ]:
-                                    target_folder = get_or_create_drive_folder("Department Activities", dept_base_folder, creds)
-                                else:
-                                    target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
-                                
-                                drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
-                                # EXACT MATCH TO REQUIRED ORDER: Faculty Name, Department, Category/Research Type, Journal Type, Title, Document Link, Date, Publication URL, Publisher Name, Publisher Scope, Conference Scope, Organizing/Conducting Body, ISSN/ISBN Number, Month
-                                new_row = [
-                                    current_faculty_name, 
-                                    form_focus, 
-                                    r_type, 
-                                    index_type, 
-                                    title, 
-                                    drive_link, 
-                                    date_span, 
-                                    url, 
-                                    org, 
-                                    scope, 
-                                    scope, 
-                                    org, 
-                                    issn, 
-                                    form_month
-                                ]
-                                append_and_sort_sheet_by_department("Research_Database", new_row, 1, creds)
-                                st.success("🎉 Research entry written and sorted in Master Sheet successfully!")
-                                st.rerun()
-
-                elif classification == "🏆 Faculty Profiles & Milestones":
-                    target_sheet = "Faculty_Achievements"
-                    subtype = st.selectbox("Select Profile Subtype", ["Certification/Course", "Presentation/Resource Person", "Doctoral Milestone", "Award/Honor"])
-                    if subtype == "Certification/Course": 
-                        styled_block("[Name], [Certification Title/Course Name], [Issuing Body], [Result/Grade/Medal if applicable].", "Mr. MSS Roy successfully completed an 8-week NPTEL certification course in 'Advanced Corporate Governance' with an Elite Silver Medal, organized by IIT Madras.")
-                    elif subtype == "Presentation/Resource Person": 
-                        styled_block("[Name], [Role: Guest Speaker/Judge/Facilitator], '[Topic/Title],' [Organizing Event Name/Department/Institution], [Date].", "Dr. Rajita Anand Singh acted as a Resource Person and delivered an invited lecture on 'Emerging Trends in Literary Criticism' for the National Colloquium organized by the Department of English, St. Mary's College on June 15, 2026.")
-                    elif subtype == "Doctoral Milestone": 
-                        styled_block("[Name], [Milestone Achieved], '[Research Topic],' [University/Institution], [Date].", "Ms. Shima A.N successfully completed her Ph.D. Viva-Voce examination for her doctoral thesis titled 'A Comprehensive Evaluation of Cloud Workloads' at Osmania University.")
-                    elif subtype == "Award/Honor": 
-                        styled_block("[Name], [Title of Award/Recognition], [Awarding Body/Organization], [Date].", "Dr. Deepthi Priya was conferred with the 'Best Faculty Researcher Award 2026' by the Institute of Scholar Recognitions on May 12, 2026.")
-                    
-                    with st.form("faculty_form", clear_on_submit=True):
-                        narrative_input = st.text_area("Achievement Narrative*")
-                        upload = st.file_uploader("Upload Verification Document (Mandatory)*")
-                        if st.form_submit_button("Submit Profile"):
-                            if not st.session_state.get("admin_enabled", True) and not is_admin:
-                                st.error("Submission rejected: Data entry is currently disabled.")
-                            elif not upload or not narrative_input.strip(): st.error("Verification and narrative statement mandatory!")
-                            else:
-                                dept_base_folder = DEPARTMENT_FOLDERS.get(form_focus, "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-")
-                                logged_in_email = st.session_state.logged_email
-                                if logged_in_email in [
-                                    "sciences@stmaryscollege.in", "languages@stmaryscollege.in",
-                                    "businessmanagement@stmaryscollege.in", "commerce@stmaryscollege.in",
-                                    "socialsciences@stmaryscollege.in"
-                                ]:
-                                    target_folder = get_or_create_drive_folder("Department Activities", dept_base_folder, creds)
-                                else:
-                                    target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
-                                
-                                drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
-                                new_row = [datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), form_focus, form_month, form_year, subtype, narrative_input.strip(), current_faculty_name, drive_link]
-                                append_and_sort_sheet_by_department(target_sheet, new_row, 1, creds)
-                                st.success("🎉 Profile entry written and sorted in Master Sheet!")
-                                st.rerun()
-
-                elif classification == "👥 Departmental & Student Contributions":
-                    target_sheet = "Student_Activities"
-                    styled_block("[Coordinator/Dept], [Type of Event/Activity], [Beneficiaries/Location], [Date].", "The Department of Sciences hosted an Inter-Collegiate Science Exhibition titled 'Eco-Innovate 2026' for undergraduate students of regional colleges on April 22, 2026.")
-                    with st.form("student_form", clear_on_submit=True):
-                        description = st.text_area("Description*")
-                        upload = st.file_uploader("Upload Verification Document (Mandatory)*")
-                        if st.form_submit_button("Submit Contribution"):
-                            if not st.session_state.get("admin_enabled", True) and not is_admin:
-                                st.error("Submission rejected: Data entry is currently disabled.")
-                            elif not upload or not description.strip(): st.error("Verification and description mandatory!")
-                            else:
-                                dept_base_folder = DEPARTMENT_FOLDERS.get(form_focus, "1HMBoNkhksNpaitlBaGfq3JeoHsb_jmo-")
-                                logged_in_email = st.session_state.logged_email
-                                if logged_in_email in [
-                                    "sciences@stmaryscollege.in", "languages@stmaryscollege.in",
-                                    "businessmanagement@stmaryscollege.in", "commerce@stmaryscollege.in",
-                                    "socialsciences@stmaryscollege.in"
-                                ]:
-                                    target_folder = get_or_create_drive_folder("Department Activities", dept_base_folder, creds)
-                                else:
-                                    target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
-                                
-                                drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
-                                new_row = [datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), form_focus, form_month, form_year, "Institutional Contribution", description.strip(), current_faculty_name, drive_link]
-                                append_and_sort_sheet_by_department(target_sheet, new_row, 1, creds)
-                                st.success("🎉 Contribution entry written and sorted in Master Sheet!")
-                                st.rerun()
-
-        else:
-            target_sheet = "Committees_Cells_Clubs"
-            styled_block("[Committee Name], organized [Event Type/Activity Details] on [Date].", "The Placement Cell coordinated a campus recruitment drive with Deloitte for final year commerce students on May 18, 2026.")
-            
-            with st.form("committees_ledger_form", clear_on_submit=True):
-                narrative_input = st.text_area("Narrative Log Description*")
-                event_date = st.date_input("Date of Event Activity*", value=datetime.date.today())
-                upload = st.file_uploader("Upload Verification Document (Mandatory)*")
-                
-                if st.form_submit_button("Commit Committee Record"):
-                    if not st.session_state.get("admin_enabled", True) and not is_admin:
-                        st.error("Submission rejected: Data entry is currently disabled.")
-                    elif not upload or not narrative_input.strip(): 
-                        st.error("Log Description and verification attachment are strictly mandatory fields!")
-                    else:
-                        target_folder = get_or_create_drive_folder(current_faculty_name, COMMITTEE_FOLDER_ID, creds)
-                        drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
-                        new_row = [
-                            form_focus, 
-                            current_faculty_name, 
-                            form_month, 
-                            form_year, 
-                            narrative_input.strip(), 
-                            str(event_date)
-                        ]
-                        append_and_sort_sheet_by_department(target_sheet, new_row, 0, creds)
-                        st.success(f"🎉 Structured Activity Log written to '{target_sheet}' sheet successfully!")
-                        st.rerun()
-
-# --- 6. MONTHLY GENERATOR ---
+# --- TAB 4: MONTHLY ACHIEVEMENT GENERATOR ---
 with tab_document:
-    st.subheader("Central Document Engine Dashboard Workspace")
+    st.markdown("""
+    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px;">
+        <h3 style="margin:0; color:#1E3A8A;">📊 Central Document Engine Dashboard Workspace</h3>
+        <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Compile and export formatted monthly achievement dossiers directly to Google Drive and Word (.docx).</p>
+    </div>
+    """, unsafe_allow_html=True)
     
     col_d1, col_d2, col_d3 = st.columns(3)
     with col_d1:
         view_focus = st.selectbox(
-            "Target Department / Scope Scope", 
-            DEPARTMENTS + ["Committees / Cells / Clubs"], 
+            "Target Department / Scope", 
+            ["--- Select Department ---"] + DEPARTMENTS + ["Committees / Cells / Clubs"], 
             key="vd2"
         )
-            
-    with col_d2: view_month = st.selectbox("Target Month Scope", MONTHS, key="vm2")
-    with col_d3: view_year = st.selectbox("Target Year Scope", ACADEMIC_YEARS, key="vy2")
+    with col_d2: 
+        view_month = st.selectbox("Target Month Scope", ["--- Select Month ---"] + MONTHS, key="vm2")
+    with col_d3: 
+        view_year = st.selectbox("Target Academic Year Scope", ["--- Select Academic Year ---"] + ACADEMIC_YEARS, key="vy2")
         
     if st.button("🏗️ Construct Automated Monthly Document Package", use_container_width=True, type="primary"):
-        with st.spinner("Assembling structured records from sheets..."):
-            docx_bytes = build_monthly_word_document(view_focus, view_month, view_year, creds)
-            file_name_string = f"Monthly_Achievements_Report_{view_focus.replace(' ', '_')}_{view_month}_{view_year}.docx"
-            
-            target_folder = DEPARTMENT_FOLDERS.get(view_focus, COMMITTEE_FOLDER_ID) if view_focus != "Committees / Cells / Clubs" else COMMITTEE_FOLDER_ID
-            upload_file_to_drive(docx_bytes, file_name_string, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", [target_folder], creds)
-            
-            st.success("🎯 Document synchronized into your Drive repository folder automatically!")
-            st.download_button(label="📥 Download Report File Asset Directly", data=docx_bytes, file_name=file_name_string, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True)
+        if view_focus.startswith("---") or view_month.startswith("---") or view_year.startswith("---"):
+            st.warning("⚠️ Please select a valid **Department / Scope**, **Month**, and **Academic Year** before constructing the report.")
+        else:
+            with st.spinner("Assembling structured records from sheets..."):
+                docx_bytes = build_monthly_word_document(view_focus, view_month, view_year, creds)
+                file_name_string = f"Monthly_Achievements_Report_{view_focus.replace(' ', '_')}_{view_month}_{view_year}.docx"
+                
+                target_folder = DEPARTMENT_FOLDERS.get(view_focus, COMMITTEE_FOLDER_ID) if view_focus != "Committees / Cells / Clubs" else COMMITTEE_FOLDER_ID
+                upload_file_to_drive(docx_bytes, file_name_string, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", [target_folder], creds)
+                
+                st.success("🎯 Document synchronized into your Drive repository folder automatically!")
+                st.download_button(label="📥 Download Report File Asset Directly", data=docx_bytes, file_name=file_name_string, mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True)
 
-# --- 7. ADMIN CONTROL ---
+# --- TAB 5: ADMIN CONTROL ---
 with tab_admin:
+    st.markdown("""
+    <div style="background-color:#FFFFFF; border-left: 5px solid #881337; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px;">
+        <h3 style="margin:0; color:#881337;">🔒 Institutional Portal Administration</h3>
+        <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Manage portal submission windows for Research & IQAC compliance cycles.</p>
+    </div>
+    """, unsafe_allow_html=True)
     if st.session_state.logged_email in ["research@stmaryscollege.in", "iqac@stmaryscollege.in"]:
         st.toggle(
             "Enable Data Entry for Users", 
@@ -1265,5 +1027,4 @@ with tab_admin:
     else: 
         st.warning("Unauthorized access. Admin privileges restricted to Research & IQAC accounts.")
 
-st.markdown("---")
-st.markdown("<div style='text-align: center; color: olive;'>Developed by Research Committee @ St. Mary's College</div>", unsafe_allow_html=True)
+render_footer()
