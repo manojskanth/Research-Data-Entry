@@ -40,17 +40,17 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 
 DEPT_SORT_ORDER = {dept: index for index, dept in enumerate(DEPARTMENTS)}
 
-# Dedicated Formal / Muted Academic Colors for Every Department (incl. IQAC & Research) & Every Committee/Cell/Club
+# Dedicated Formal / Muted Academic Colors (Distinct Commerce vs. Management)
 UNIT_COLORS = {
     # Departments
     "English & Languages":          {"bg": "#F3E8FF", "text": "#4C1D95", "border": "#6D28D9"},
-    "Social Sciences & Humanities": {"bg": "#FEF3C7", "text": "#78350F", "border": "#B45309"},
+    "Social Sciences & Humanities": {"bg": "#FFEDD5", "text": "#7C2D12", "border": "#C2410C"},
     "Sciences":                     {"bg": "#DCFCE7", "text": "#14532D", "border": "#15803D"},
-    "Management":                   {"bg": "#DBEAFE", "text": "#1E3A8A", "border": "#1D4ED8"},
-    "Commerce":                     {"bg": "#E0F2FE", "text": "#0C4A6E", "border": "#0369A1"},
+    "Management":                   {"bg": "#E0E7FF", "text": "#1E3A8A", "border": "#3730A3"},  # Cool Indigo-Blue
+    "Commerce":                     {"bg": "#FEF3C7", "text": "#78350F", "border": "#B45309"},  # Warm Amber-Gold
     "IQAC":                         {"bg": "#FCE7F3", "text": "#831843", "border": "#BE185D"},
-    "Research & Innovation":        {"bg": "#E0E7FF", "text": "#312E81", "border": "#4338CA"},
-    "Physical Education":           {"bg": "#FFEDD5", "text": "#7C2D12", "border": "#C2410C"},
+    "Research & Innovation":        {"bg": "#CCFBF1", "text": "#134E4A", "border": "#0F766E"},
+    "Physical Education":           {"bg": "#FEE2E2", "text": "#7F1D1D", "border": "#B91C1C"},
 
     # Committees / Cells / Clubs
     "Alumni":                       {"bg": "#EDE9FE", "text": "#5B21B6", "border": "#7C3AED"},
@@ -164,16 +164,25 @@ FACULTY_DIRECTORY = {
     "socialsciences@stmaryscollege.in": {"name": "Department of Social Sciences & Humanities", "secret_key": "socialsciences_pass"}
 }
 
-# --- 2. GLOBAL FORMAL THEME & CSS STYLING (16px TABS / 13px CONTENT) ---
+# --- 2. GLOBAL FORMAL THEME & CSS STYLING (16px TABS / 14px CONTENT) ---
 def inject_formal_css():
     st.markdown("""
     <style>
-        /* Base Content Font Size: 13px */
-        .stApp, .stMarkdown, .stMarkdown p, .stMarkdown li, .stTextInput label,
-        .stSelectbox label, .stTextArea label, .stDateInput label, .stRadio label,
-        .stCheckbox label, .stButton button, [data-testid="stMetricLabel"],
-        [data-testid="stMetricValue"], [data-testid="stCaptionContainer"] {
-            font-size: 13px !important;
+        /* Force 14px content typography across Streamlit widgets, text, labels, and inputs */
+        html, body, .stApp, .main, .block-container,
+        [data-testid="stAppViewContainer"], [data-testid="stMarkdownContainer"],
+        .stMarkdown, .stMarkdown p, .stMarkdown li, .stMarkdown span, .stMarkdown div,
+        .stTextInput label, .stTextInput input,
+        .stSelectbox label, .stSelectbox div[data-baseweb="select"] > div,
+        .stTextArea label, .stTextArea textarea,
+        .stDateInput label, .stDateInput input,
+        .stRadio label, .stRadio div[role="radiogroup"] label,
+        .stCheckbox label, .stCheckbox span,
+        .stFileUploader label, .stFileUploader section, .stFileUploader small,
+        .stButton button, [data-testid="stFormSubmitButton"] button,
+        [data-testid="stMetricLabel"], [data-testid="stMetricValue"],
+        [data-testid="stCaptionContainer"], [data-testid="stAlert"] p, [data-testid="stAlert"] div {
+            font-size: 14px !important;
         }
 
         .stApp {
@@ -181,7 +190,14 @@ def inject_formal_css():
             color: #1E293B;
         }
         
-        /* Formal Navigation Tabs Styling - Font Size: 16px */
+        /* Formal Navigation Tabs Styling - Force 16px across all 5 tabs */
+        button[data-baseweb="tab"],
+        .stTabs [data-baseweb="tab"],
+        .stTabs [data-baseweb="tab"] *,
+        [data-testid="stTab"] * {
+            font-size: 16px !important;
+            font-weight: 600 !important;
+        }
         .stTabs [data-baseweb="tab-list"] {
             gap: 8px;
             background-color: #E2E8F0;
@@ -194,15 +210,9 @@ def inject_formal_css():
             background-color: #F8FAFC;
             border-radius: 7px;
             color: #334155;
-            font-size: 16px !important;
-            font-weight: 600;
             padding: 0 18px;
             border: 1px solid #CBD5E1;
             transition: all 0.2s ease;
-        }
-        .stTabs [data-baseweb="tab"] p {
-            font-size: 16px !important;
-            font-weight: 600 !important;
         }
         .stTabs [data-baseweb="tab"]:hover {
             background-color: #EFF6FF;
@@ -215,7 +225,7 @@ def inject_formal_css():
             border-color: #1E3A8A !important;
             box-shadow: 0 3px 8px rgba(30, 58, 138, 0.2);
         }
-        .stTabs [aria-selected="true"] p {
+        .stTabs [aria-selected="true"] * {
             color: #FFFFFF !important;
         }
 
@@ -261,11 +271,11 @@ def inject_formal_css():
 def render_footer():
     st.markdown("---")
     st.markdown("""
-    <div style='text-align: center; padding: 12px 0; font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;'>
-        <div style='color: #3F6212; font-weight: 600; font-size: 13px; margin-bottom: 4px;'>
+    <div style='text-align: center; padding: 12px 0; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;'>
+        <div style='color: #3F6212; font-weight: 600; font-size: 14px; margin-bottom: 4px;'>
             Developed by Research Committee @ St. Mary's College
         </div>
-        <div style='color: #475569; font-size: 13px;'>
+        <div style='color: #475569; font-size: 14px;'>
             For technical support reach out to <a href='mailto:research@stmaryscollege.in' style='color: #1E3A8A; font-weight: 600; text-decoration: none;'>research@stmaryscollege.in</a>
         </div>
     </div>
@@ -440,9 +450,9 @@ def highlight_units_in_dataframe(df):
                     matched_style = palette
                     break
         if matched_style:
-            css = f"background-color: {matched_style['bg']}; color: {matched_style['text']}; font-weight: 500;"
+            css = f"background-color: {matched_style['bg']}; color: {matched_style['text']}; font-weight: 500; font-size: 14px;"
             return [css] * len(row)
-        return [""] * len(row)
+        return ["font-size: 14px;"] * len(row)
 
     return df.style.apply(style_row, axis=1)
 
@@ -580,13 +590,13 @@ def build_monthly_word_document(name_focus, active_month, active_year, creds):
     return doc_stream.getvalue()
 
 def styled_block(format_text, example_text):
-    html_string = f"""<div style="background-color: #FFFFFF; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #CBD5E1; margin-bottom: 20px; font-size: 13px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><div style="display: flex; align-items: flex-start; margin-bottom: 14px;"><div style="background-color: #E0E7FF; color: #1E3A8A; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 75px; text-align: center; border-left: 3px solid #1E3A8A;">Format</div><div style="color: #1E293B; font-size: 13px; line-height: 1.5; font-weight: 500;">{format_text}</div></div><div style="height: 1px; background-color: #E2E8F0; margin: 12px 0;"></div><div style="display: flex; align-items: flex-start;"><div style="background-color: #DCFCE7; color: #14532D; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 75px; text-align: center; border-left: 3px solid #15803D;">Example</div><div style="color: #334155; font-size: 13px; line-height: 1.5; font-style: italic; font-weight: 500;">{example_text}</div></div></div>"""
+    html_string = f"""<div style="background-color: #FFFFFF; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border: 1px solid #CBD5E1; margin-bottom: 20px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;"><div style="display: flex; align-items: flex-start; margin-bottom: 14px;"><div style="background-color: #E0E7FF; color: #1E3A8A; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 85px; text-align: center; border-left: 3px solid #1E3A8A;">Format</div><div style="color: #1E293B; font-size: 14px; line-height: 1.5; font-weight: 500;">{format_text}</div></div><div style="height: 1px; background-color: #E2E8F0; margin: 12px 0;"></div><div style="display: flex; align-items: flex-start;"><div style="background-color: #DCFCE7; color: #14532D; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 8px; border-radius: 4px; margin-right: 12px; min-width: 85px; text-align: center; border-left: 3px solid #15803D;">Example</div><div style="color: #334155; font-size: 14px; line-height: 1.5; font-style: italic; font-weight: 500;">{example_text}</div></div></div>"""
     st.markdown(html_string, unsafe_allow_html=True)
 
 # --- 5. WEBSITE FRONT-PAGE & ACHIEVER CARDS ---
 def render_scrolling_ticker(announcements):
     ticker_text = " &nbsp;&nbsp;&nbsp; ✦ &nbsp;&nbsp;&nbsp; ".join(announcements)
-    ticker_html = f"""<div style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 50%, #0F172A 100%); color: #F8FAFC; padding: 11px 16px; border-radius: 8px; margin-bottom: 24px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12); border: 1px solid #334155; font-size: 13px; font-weight: 500;"><marquee behavior="scroll" direction="left" scrollamount="6">📢 <b>LATEST RESEARCH HIGHLIGHTS & INDEXED PUBLICATIONS:</b> &nbsp;&nbsp;&nbsp; {ticker_text}</marquee></div>"""
+    ticker_html = f"""<div style="background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 50%, #0F172A 100%); color: #F8FAFC; padding: 11px 16px; border-radius: 8px; margin-bottom: 24px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12); border: 1px solid #334155; font-size: 14px; font-weight: 500;"><marquee behavior="scroll" direction="left" scrollamount="6">📢 <b>LATEST RESEARCH HIGHLIGHTS & INDEXED PUBLICATIONS:</b> &nbsp;&nbsp;&nbsp; {ticker_text}</marquee></div>"""
     st.markdown(ticker_html, unsafe_allow_html=True)
 
 def render_publication_achiever_card(author, dept, title, journal, indexing, link_url):
@@ -596,20 +606,20 @@ def render_publication_achiever_card(author, dept, title, journal, indexing, lin
     is_book = indexing == "📖 FULL BOOK"
     border_style = f"2px solid {unit_theme['border']}" if is_book else f"1px solid #CBD5E1; border-top: 4px solid {unit_theme['border']}"
     
-    link_html = f"<a href='{link_url}' target='_blank' style='color:#1E3A8A; font-weight:600; text-decoration:none;'>🔗 View Verification Document</a>" if link_url and link_url not in ["Pending Folder Permissions Link", "NA", ""] else "<span style='color:#94A3B8;'>Document Archived</span>"
+    link_html = f"<a href='{link_url}' target='_blank' style='color:#1E3A8A; font-weight:600; text-decoration:none; font-size:14px;'>🔗 View Verification Document</a>" if link_url and link_url not in ["Pending Folder Permissions Link", "NA", ""] else "<span style='color:#94A3B8; font-size:14px;'>Document Archived</span>"
 
     card_html = f"""
-    <div style="background-color: #FFFFFF; border-radius: 10px; padding: 18px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); border: {border_style}; margin-bottom: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px;">
+    <div style="background-color: #FFFFFF; border-radius: 10px; padding: 18px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); border: {border_style}; margin-bottom: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px;">
         <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px; margin-bottom:12px; flex-wrap: wrap;">
-                <span style="background-color:{badge_bg}; color:#FFFFFF; font-size:13px; font-weight:700; padding:3px 9px; border-radius:4px;">{html.escape(str(indexing))}</span>
-                <span style="background-color:{unit_theme['bg']}; color:{unit_theme['text']}; border: 1px solid {unit_theme['border']}; font-size:13px; font-weight:600; padding:3px 8px; border-radius:4px;">{html.escape(str(dept))}</span>
+                <span style="background-color:{badge_bg}; color:#FFFFFF; font-size:14px; font-weight:700; padding:3px 9px; border-radius:4px;">{html.escape(str(indexing))}</span>
+                <span style="background-color:{unit_theme['bg']}; color:{unit_theme['text']}; border: 1px solid {unit_theme['border']}; font-size:14px; font-weight:600; padding:3px 8px; border-radius:4px;">{html.escape(str(dept))}</span>
             </div>
-            <h4 style="margin: 0 0 10px 0; color: #0F172A; font-size: 15px; line-height: 1.45; font-weight: 700;">{html.escape(str(title))}</h4>
-            <p style="margin: 0 0 6px 0; color: #334155; font-size: 13px; font-weight: 600;">✍️ {html.escape(str(author))}</p>
-            <p style="margin: 0 0 10px 0; color: #64748B; font-size: 13px; font-style: italic;">📖 {html.escape(str(journal))}</p>
+            <h4 style="margin: 0 0 10px 0; color: #0F172A; font-size: 16px; line-height: 1.45; font-weight: 700;">{html.escape(str(title))}</h4>
+            <p style="margin: 0 0 6px 0; color: #334155; font-size: 14px; font-weight: 600;">✍️ {html.escape(str(author))}</p>
+            <p style="margin: 0 0 10px 0; color: #64748B; font-size: 14px; font-style: italic;">📖 {html.escape(str(journal))}</p>
         </div>
-        <div style="padding-top:10px; border-top:1px solid #F1F5F9; font-size:13px;">{link_html}</div>
+        <div style="padding-top:10px; border-top:1px solid #F1F5F9; font-size:14px;">{link_html}</div>
     </div>
     """
     st.markdown(card_html, unsafe_allow_html=True)
@@ -631,7 +641,7 @@ if not st.session_state.authenticated:
             st.markdown("<h1 style='text-align:center;'>🏫</h1>", unsafe_allow_html=True)
         
     st.markdown("<h2 style='text-align: center; color: #1E3A8A;'>St. Mary's Central Achievements Portal</h2>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; color: #475569; font-size: 13px; margin-bottom: 20px;'>Institutional Research, Faculty Milestones & Departmental Repository</p>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; color: #475569; font-size: 14px; margin-bottom: 20px;'>Institutional Research, Faculty Milestones & Departmental Repository</p>", unsafe_allow_html=True)
     _, col_l2, _ = st.columns([1, 1.5, 1])
     with col_l2:
         input_email = st.text_input("College Email Address").strip().lower()
@@ -657,7 +667,7 @@ with logo_col:
     else:
         st.markdown("<h3>🏫</h3>", unsafe_allow_html=True)
 with header_col:
-    st.markdown(f"<h3 style='margin-bottom:0; color:#1E3A8A;'>Welcome back, <b>{current_faculty_name}</b></h3><span style='color:#475569; font-size:13px;'>St. Mary's College • Research & IQAC Integrated Portal</span>", unsafe_allow_html=True)
+    st.markdown(f"<h3 style='margin-bottom:0; color:#1E3A8A;'>Welcome back, <b>{current_faculty_name}</b></h3><span style='color:#475569; font-size:14px;'>St. Mary's College • Research & IQAC Integrated Portal</span>", unsafe_allow_html=True)
 with logout_col:
     if st.button("🚪 Log Out", type="secondary", use_container_width=True):
         st.session_state.authenticated = False
@@ -672,7 +682,7 @@ fac_df = fetch_sheet_records("Faculty_Achievements", creds)
 stu_df = fetch_sheet_records("Student_Activities", creds)
 comm_df = fetch_sheet_records("Committees_Cells_Clubs", creds)
 
-# --- TAB NAVIGATION (EXACT ORDER REQUESTED) ---
+# --- TAB NAVIGATION (ALL 5 TABS IN REQUESTED ORDER) ---
 tab_gallery, tab_submit, tab_explorer, tab_document, tab_admin = st.tabs([
     "🌐 Research Hall of Fame",
     "📝 Enter Research/Activities Data", 
@@ -726,14 +736,14 @@ with tab_gallery:
     st.markdown("<br>", unsafe_allow_html=True)
     
     legend_badges = "".join([
-        f"<span style='background-color:{c['bg']}; color:{c['text']}; border:1px solid {c['border']}; font-size:13px; font-weight:600; padding:3px 9px; border-radius:4px; margin-right:6px; margin-bottom:6px; display:inline-block;'>{d}</span>"
+        f"<span style='background-color:{c['bg']}; color:{c['text']}; border:1px solid {c['border']}; font-size:14px; font-weight:600; padding:3px 9px; border-radius:4px; margin-right:6px; margin-bottom:6px; display:inline-block;'>{d}</span>"
         for d, c in UNIT_COLORS.items()
     ])
     
     st.markdown(f"""
-    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; border-top: 1px solid #CBD5E1; border-right: 1px solid #CBD5E1; border-bottom: 1px solid #CBD5E1; padding:18px 22px; border-radius:8px; margin-bottom:20px; font-size:13px;">
+    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; border-top: 1px solid #CBD5E1; border-right: 1px solid #CBD5E1; border-bottom: 1px solid #CBD5E1; padding:18px 22px; border-radius:8px; margin-bottom:20px; font-size:14px;">
         <h3 style="margin:0 0 6px 0; color:#1E3A8A;">🏆 Faculty Research Achievers Gallery</h3>
-        <p style="margin:0 0 12px 0; color:#475569; font-size:13px;">Ranked in order of impact: <b>Authored Books, Scopus, Web of Science / SCIE, ABDC, and UGC-CARE</b> publications.</p>
+        <p style="margin:0 0 12px 0; color:#475569; font-size:14px;">Ranked in order of impact: <b>Authored Books, Scopus, Web of Science / SCIE, ABDC, and UGC-CARE</b> publications.</p>
         <div>{legend_badges}</div>
     </div>
     """, unsafe_allow_html=True)
@@ -764,13 +774,13 @@ with tab_submit:
         st.error("🔒 Data entry is currently disabled by the Administrator.")
     else:
         st.markdown("""
-        <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px; font-size:13px;">
+        <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px; font-size:14px;">
             <h3 style="margin:0; color:#1E3A8A;">Add Monthly Achievement Entry</h3>
-            <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Select your reporting scope, department/unit, month, and academic year before submitting records.</p>
+            <p style="margin:4px 0 0 0; color:#475569; font-size:14px;">Select your reporting scope, department/unit, month, and academic year before submitting records.</p>
         </div>
         """, unsafe_allow_html=True)
         
-        scope_type = st.radio("Select Reporting Scope*", ["Department", "Committee / Cell / Club"], horizontal=True, index=0, key="sub_scope_v2")
+        scope_type = st.radio("Select Reporting Scope*", ["Department", "Committee / Cell / Club"], horizontal=True, index=0, key="sub_scope_v3")
         col1, col2, col3 = st.columns(3)
         with col1:
             if scope_type == "Department":
@@ -778,28 +788,28 @@ with tab_submit:
                     "Department Focus*", 
                     ["--- Select Department ---"] + DEPARTMENTS, 
                     index=0,
-                    key="sub_f1_v2"
+                    key="sub_f1_v3"
                 )
             else:
                 form_focus = st.selectbox(
                     "Committees / Cells / Clubs Focus*", 
                     ["--- Select Committee / Cell / Club ---"] + COMMITTEES_CELLS_CLUBS, 
                     index=0,
-                    key="sub_f2_v2"
+                    key="sub_f2_v3"
                 )
         with col2: 
             form_month = st.selectbox(
                 "Reporting Month*", 
                 ["--- Select Month ---"] + MONTHS, 
                 index=0,
-                key="sub_m_v2"
+                key="sub_m_v3"
             )
         with col3: 
             form_year = st.selectbox(
                 "Academic Year*", 
                 ["--- Select Academic Year ---"] + ACADEMIC_YEARS, 
                 index=0,
-                key="sub_y_v2"
+                key="sub_y_v3"
             )
             
         st.markdown("---")
@@ -811,7 +821,7 @@ with tab_submit:
         else:
             if form_focus in UNIT_COLORS:
                 uc = UNIT_COLORS[form_focus]
-                st.markdown(f"<div style='background-color:{uc['bg']}; color:{uc['text']}; border-left:4px solid {uc['border']}; padding:8px 14px; border-radius:5px; font-weight:600; font-size:13px; margin-bottom:15px;'>Active Scope: {form_focus} ({form_month} {form_year})</div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='background-color:{uc['bg']}; color:{uc['text']}; border-left:4px solid {uc['border']}; padding:8px 14px; border-radius:5px; font-weight:600; font-size:14px; margin-bottom:15px;'>Active Scope: {form_focus} ({form_month} {form_year})</div>", unsafe_allow_html=True)
 
             if scope_type == "Department":
                 classification = st.selectbox("Select Classification", [
@@ -819,16 +829,16 @@ with tab_submit:
                     "🔬 Research Database", 
                     "🏆 Faculty Profiles & Milestones", 
                     "👥 Departmental & Student Contributions"
-                ], index=0, key="sub_cls_v2")
+                ], index=0, key="sub_cls_v3")
 
                 if classification != "--- Select Category ---":
                     if classification == "🔬 Research Database":
-                        r_type = st.selectbox("Research Type", ["Paper Publication", "Book Chapter", "Full Book", "Paper Presentation", "FDP", "Workshop"], index=0, key="sub_rtype_v2")
+                        r_type = st.selectbox("Research Type", ["Paper Publication", "Book Chapter", "Full Book", "Paper Presentation", "FDP", "Workshop"], index=0, key="sub_rtype_v3")
                         
                         cat_badge_color = CATEGORY_COLORS.get(r_type, "#1E3A8A")
-                        st.markdown(f"<span style='background-color:{cat_badge_color}; color:#FFFFFF; font-size:13px; font-weight:600; padding:4px 10px; border-radius:4px; display:inline-block; margin-bottom:10px;'>Category: {r_type}</span>", unsafe_allow_html=True)
+                        st.markdown(f"<span style='background-color:{cat_badge_color}; color:#FFFFFF; font-size:14px; font-weight:600; padding:4px 10px; border-radius:4px; display:inline-block; margin-bottom:10px;'>Category: {r_type}</span>", unsafe_allow_html=True)
                         
-                        collab_check = st.checkbox("Collaboration involved?", key="collab_box_v2")
+                        collab_check = st.checkbox("Collaboration involved?", key="collab_box_v3")
                         
                         with st.form("research_db_form", clear_on_submit=True):
                             title = st.text_input("Title*")
@@ -844,7 +854,7 @@ with tab_submit:
                                 scope = st.selectbox("Scope*", ["International", "National", "State", "Institutional"])
                                 index_type, issn, url = "NA", "NA", "NA"
                             
-                            collab_names = st.text_input("Enter Collaborator Name(s) (comma-separated)*") if st.session_state.collab_box_v2 else ""
+                            collab_names = st.text_input("Enter Collaborator Name(s) (comma-separated)*") if st.session_state.collab_box_v3 else ""
                             upload = st.file_uploader("Upload Verification Document (Mandatory)*")
                             
                             if st.form_submit_button("Commit Entry"):
@@ -852,7 +862,7 @@ with tab_submit:
                                     st.error("Submission rejected: Data entry is currently disabled.")
                                 elif not upload: 
                                     st.error("Verification mandatory!")
-                                elif st.session_state.collab_box_v2 and not collab_names.strip(): 
+                                elif st.session_state.collab_box_v3 and not collab_names.strip(): 
                                     st.error("Collaboration names mandatory!")
                                 elif not title or not org: 
                                     st.error("Title and Organisation are mandatory!")
@@ -869,7 +879,7 @@ with tab_submit:
                                         target_folder = get_or_create_drive_folder(current_faculty_name, dept_base_folder, creds)
                                     
                                     drive_link = upload_file_to_drive(upload.read(), upload.name, upload.type, [target_folder], creds)
-                                    recorded_researchers = f"{current_faculty_name}, {collab_names.strip()}" if st.session_state.collab_box_v2 and collab_names.strip() else current_faculty_name
+                                    recorded_researchers = f"{current_faculty_name}, {collab_names.strip()}" if st.session_state.collab_box_v3 and collab_names.strip() else current_faculty_name
                                     
                                     new_row = [
                                         recorded_researchers, 
@@ -986,14 +996,14 @@ with tab_submit:
 # --- TAB 3: LIVE MASTER DATABASE EXPLORER ---
 with tab_explorer:
     st.markdown("""
-    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:14px; font-size:13px;">
+    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:14px; font-size:14px;">
         <h3 style="margin:0; color:#1E3A8A;">📋 Master Google Sheet Live Explorer</h3>
-        <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Rows are color-coded by Department, IQAC, Research & Innovation, and Committees/Cells/Clubs so unit contributions are clear at a glance.</p>
+        <p style="margin:4px 0 0 0; color:#475569; font-size:14px;">Rows are color-coded by Department, IQAC, Research & Innovation, and Committees/Cells/Clubs so unit contributions are clear at a glance.</p>
     </div>
     """, unsafe_allow_html=True)
 
     color_key_html = "".join([
-        f"<span style='background-color:{c['bg']}; color:{c['text']}; border:1px solid {c['border']}; font-size:13px; font-weight:600; padding:2px 8px; border-radius:4px; margin-right:6px; margin-bottom:6px; display:inline-block;'>{u}</span>"
+        f"<span style='background-color:{c['bg']}; color:{c['text']}; border:1px solid {c['border']}; font-size:14px; font-weight:600; padding:2px 8px; border-radius:4px; margin-right:6px; margin-bottom:6px; display:inline-block;'>{u}</span>"
         for u, c in UNIT_COLORS.items()
     ])
     st.markdown(f"<div style='background:#FFFFFF; padding:10px 14px; border-radius:8px; border:1px solid #CBD5E1; margin-bottom:16px;'>{color_key_html}</div>", unsafe_allow_html=True)
@@ -1003,7 +1013,7 @@ with tab_explorer:
         "🏆 Faculty_Achievements", 
         "👥 Student_Activities", 
         "🏛️ Committees_Cells_Clubs"
-    ], index=0, key="expl_sheet_v2")
+    ], index=0, key="expl_sheet_v3")
     
     target_tab_map = {
         "🔬 Research_Database": res_df,
@@ -1014,7 +1024,7 @@ with tab_explorer:
     selected_df = target_tab_map[sheet_choice]
     
     if not selected_df.empty:
-        search_query = st.text_input("🔍 Search within this sheet (filter by Faculty Name, Collaborator, Department, Committee, or Title):", "", key="expl_srch_v2").strip().lower()
+        search_query = st.text_input("🔍 Search within this sheet (filter by Faculty Name, Collaborator, Department, Committee, or Title):", "", key="expl_srch_v3").strip().lower()
         
         display_df = selected_df.copy()
         
@@ -1043,9 +1053,9 @@ with tab_explorer:
 # --- TAB 4: MONTHLY ACHIEVEMENT GENERATOR ---
 with tab_document:
     st.markdown("""
-    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px; font-size:13px;">
+    <div style="background-color:#FFFFFF; border-left: 5px solid #1E3A8A; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px; font-size:14px;">
         <h3 style="margin:0; color:#1E3A8A;">📊 Central Document Engine Dashboard Workspace</h3>
-        <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Compile and export formatted monthly achievement dossiers directly to Google Drive and Word (.docx).</p>
+        <p style="margin:4px 0 0 0; color:#475569; font-size:14px;">Compile and export formatted monthly achievement dossiers directly to Google Drive and Word (.docx).</p>
     </div>
     """, unsafe_allow_html=True)
     
@@ -1055,21 +1065,21 @@ with tab_document:
             "Target Department / Scope", 
             ["--- Select Department ---"] + DEPARTMENTS + ["Committees / Cells / Clubs"], 
             index=0,
-            key="vd2_v2"
+            key="vd2_v3"
         )
     with col_d2: 
         view_month = st.selectbox(
             "Target Month Scope", 
             ["--- Select Month ---"] + MONTHS, 
             index=0,
-            key="vm2_v2"
+            key="vm2_v3"
         )
     with col_d3: 
         view_year = st.selectbox(
             "Target Academic Year Scope", 
             ["--- Select Academic Year ---"] + ACADEMIC_YEARS, 
             index=0,
-            key="vy2_v2"
+            key="vy2_v3"
         )
         
     if st.button("🏗️ Construct Automated Monthly Document Package", use_container_width=True, type="primary"):
@@ -1089,9 +1099,9 @@ with tab_document:
 # --- TAB 5: ADMIN CONTROL ---
 with tab_admin:
     st.markdown("""
-    <div style="background-color:#FFFFFF; border-left: 5px solid #881337; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px; font-size:13px;">
+    <div style="background-color:#FFFFFF; border-left: 5px solid #881337; padding:14px 20px; border-radius:6px; border-top:1px solid #CBD5E1; border-right:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1; margin-bottom:18px; font-size:14px;">
         <h3 style="margin:0; color:#881337;">🔒 Institutional Portal Administration</h3>
-        <p style="margin:4px 0 0 0; color:#475569; font-size:13px;">Manage portal submission windows for Research & IQAC compliance cycles.</p>
+        <p style="margin:4px 0 0 0; color:#475569; font-size:14px;">Manage portal submission windows for Research & IQAC compliance cycles.</p>
     </div>
     """, unsafe_allow_html=True)
     if st.session_state.logged_email in ["research@stmaryscollege.in", "iqac@stmaryscollege.in"]:
