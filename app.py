@@ -113,6 +113,7 @@ FACULTY_DIRECTORY = {
     "deepa@stmaryscollege.in": {"name": "Ms. Deepa Agraval", "secret_key": "deepaagraval_pass"},
     "nsrinath@stmaryscollege.in": {"name": "Dr. Srinath Naganathan", "secret_key": "nsrinath_pass"},
     "chrislenina@stmaryscollege.in": {"name": "Dr. Chris Lenina", "secret_key": "chrislenina_pass"},
+    "ksirisha@stmaryscollege.in": {"name": "Ms. Sirisha K", "secret_key": "sirishak_pass"},
     "sciences@stmaryscollege.in": {"name": "Department of Sciences", "secret_key": "sciences_pass"},
     "languages@stmaryscollege.in": {"name": "Department of English & Languages", "secret_key": "languages_pass"},
     "businessmanagement@stmaryscollege.in": {"name": "Department of Management", "secret_key": "businessmanagement_pass"},
