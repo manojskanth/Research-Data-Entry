@@ -667,6 +667,12 @@ if not st.session_state.authenticated:
     st.markdown("<p style='text-align: center; color: #475569; font-size: 16px; margin-bottom: 20px;'>Institutional Research, Faculty Milestones & Departmental Repository</p>", unsafe_allow_html=True)
     _, col_l2, _ = st.columns([1, 1.5, 1])
     with col_l2:
+        st.markdown(
+            "<p style='color: #1E3A8A; font-size: 16px; font-weight: 500; margin-bottom: 8px;'>"
+            "For departmental entries, please sign in using your department's official email ID."
+            "</p>",
+            unsafe_allow_html=True
+        )
         input_email = st.text_input("College Email Address").strip().lower()
         input_password = st.text_input("Password", type="password")
         if st.button("Sign In", type="primary", use_container_width=True):
@@ -674,8 +680,10 @@ if not st.session_state.authenticated:
                 if input_password == st.secrets.get(FACULTY_DIRECTORY[input_email]["secret_key"], "welcome@2026"):
                     st.session_state.authenticated, st.session_state.logged_email = True, input_email
                     st.rerun()
-                else: st.error("Invalid credentials entry.")
-            else: st.error("Email address not authorized inside profile system.")
+                else:
+                    st.error("Invalid credentials entry.")
+            else:
+                st.error("Email address not authorized inside profile system.")
     render_footer()
     st.stop()
 
